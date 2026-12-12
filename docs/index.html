@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b36">
+    <meta name="description" content="Pesan makanan kantin kampus, pantau pesanan, dan kelola operasional kantin.">
+    <meta name="color-scheme" content="dark">
+    <title>Kantin racing UIM</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Lewati ke konten</a>
+    <div id="app">
+      <header id="site-header" class="site-header"></header>
+      <div id="shell" class="app-shell">
+        <aside id="sidebar" class="sidebar" aria-label="Navigasi utama"></aside>
+        <main id="main-content" class="main-content" tabindex="-1">
+          <div class="page-loading" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Menyiapkan Kantin racing UIM…</span>
+          </div>
+        </main>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi seluler"></nav>
+      <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+      <div id="modal-root"></div>
+    </div>
+    <script src="./js/config.js"></script>
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+window.GAS_URL = '';

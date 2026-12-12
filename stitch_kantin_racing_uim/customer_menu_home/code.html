@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kantin racing UIM — Customer Menu &amp; Home</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "badge-ready-text": "#6B21A8",
+            "surface-bright": "#283956",
+            "on-tertiary": "#472a00",
+            "badge-danger-text": "#991B1B",
+            "on-tertiary-container": "#ffeedd",
+            "inverse-on-surface": "#1f314d",
+            "on-surface-variant": "#c3c6d7",
+            "bg-sidebar": "#0B2345",
+            "outline-variant": "#434655",
+            "on-background": "#d6e3ff",
+            "danger-red": "#DC2626",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#00174b",
+            "surface-container": "#0c203b",
+            "surface-container-low": "#081c37",
+            "surface-secondary": "#163861",
+            "badge-success-text": "#166534",
+            "secondary-container": "#00b954",
+            "border-slate": "#29476B",
+            "tertiary-fixed": "#ffddb8",
+            "inverse-primary": "#0053db",
+            "primary": "#b4c5ff",
+            "surface-container-highest": "#243551",
+            "badge-pending-text": "#854D0E",
+            "surface-tint": "#b4c5ff",
+            "badge-unavailable-text": "#334155",
+            "surface-card": "#102D54",
+            "secondary-fixed": "#6bff8f",
+            "on-secondary-container": "#004119",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary-container": "#eeefff",
+            "on-secondary": "#003915",
+            "on-tertiary-fixed-variant": "#653e00",
+            "inverse-surface": "#d6e3ff",
+            "badge-processing-text": "#1D4ED8",
+            "primary-container": "#2563eb",
+            "on-secondary-fixed-variant": "#005321",
+            "surface-variant": "#243551",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#00132e",
+            "text-secondary": "#C2D0E2",
+            "bg-primary": "#071B36",
+            "badge-success-bg": "#DCFCE7",
+            "badge-ready-bg": "#F3E8FF",
+            "surface-container-lowest": "#000e25",
+            "on-error": "#690005",
+            "error-container": "#93000a",
+            "on-surface": "#d6e3ff",
+            "primary-fixed": "#dbe1ff",
+            "surface": "#00132e",
+            "outline": "#8d90a0",
+            "tertiary": "#ffb95f",
+            "secondary-fixed-dim": "#4ae176",
+            "tertiary-fixed-dim": "#ffb95f",
+            "badge-processing-bg": "#DBEAFE",
+            "background": "#00132e",
+            "on-secondary-fixed": "#002109",
+            "error": "#ffb4ab",
+            "on-primary": "#002a78",
+            "badge-pending-bg": "#FEF9C3",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-container": "#996100",
+            "secondary": "#4ae176",
+            "badge-unavailable-bg": "#E2E8F0",
+            "badge-danger-bg": "#FEE2E2",
+            "surface-container-high": "#182a46",
+            "text-primary": "#F8FAFC"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "page-title": ["\"Inter, Roboto, sans-serif\""],
+            "card-title": ["\"Inter, Roboto, sans-serif\""],
+            "page-title-mobile": ["\"Inter, Roboto, sans-serif\""],
+            "section-title": ["\"Inter, Roboto, sans-serif\""],
+            "body-lg": ["\"Inter, Roboto, sans-serif\""],
+            "label-md": ["\"Inter, Roboto, sans-serif\""],
+            "label-lg": ["\"Inter, Roboto, sans-serif\""],
+            "body-md": ["\"Inter, Roboto, sans-serif\""],
+            "caption": ["\"Inter, Roboto, sans-serif\""],
+            "section-subtitle": ["\"Inter, Roboto, sans-serif\""]
+          },
+          "fontSize": {
+            "page-title": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "card-title": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "page-title-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "section-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "section-subtitle": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', 'Roboto', sans-serif;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .nav-shadow {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-bg-primary text-text-primary min-h-screen flex flex-col antialiased pb-20 md:pb-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-bg-primary dark:bg-bg-primary nav-shadow">
+<div class="flex justify-between items-center w-full h-16 px-4 md:px-6 max-w-[1600px] mx-auto gap-4">
+<!-- Left: Brand + Campus Selector -->
+<div class="flex items-center gap-4 min-w-0">
+<a class="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container rounded-lg" href="#">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-text-primary shrink-0">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+<path d="M7 2v20"></path>
+<path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+</svg>
+</div>
+<span class="text-section-subtitle font-section-subtitle text-text-primary dark:text-text-primary tracking-tight truncate">Kantin racing UIM</span>
+</a>
+<!-- Campus / Canteen Selector Dropdown -->
+<div class="hidden lg:flex items-center">
+<label class="sr-only" for="canteen-select">Pilih Kantin Kampus</label>
+<div class="relative">
+<select class="bg-surface-secondary text-text-primary font-label-md text-label-md border border-border-slate rounded-lg pl-3 pr-8 py-1.5 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer" id="canteen-select">
+<option value="utama">Kantin Utama UIM — Gedung A</option>
+<option value="teknik">Kantin Fakultas Teknik</option>
+<option value="ekonomi">Kantin Ekonomi &amp; Bisnis</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Center: Desktop Navigation Links -->
+<nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-6">
+<a aria-current="page" class="text-primary dark:text-primary border-b-2 border-primary-container dark:border-primary-container pb-1 font-semibold font-label-md text-label-md transition-colors duration-150" href="#">Menu</a>
+<a class="text-text-secondary dark:text-text-secondary hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors duration-150" href="#">Orders</a>
+<a class="text-text-secondary dark:text-text-secondary hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors duration-150" href="#">Checkout</a>
+</nav>
+<!-- Right: Search, Notifications, Cart, Profile -->
+<div class="flex items-center gap-2 sm:gap-3">
+<!-- Header Search (Desktop) -->
+<div class="hidden xl:block relative w-56">
+<label class="sr-only" for="header-search">Cari menu</label>
+<svg aria-hidden="true" class="w-4 h-4 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+</svg>
+<input class="w-full bg-surface-secondary border border-border-slate rounded-lg pl-9 pr-3 py-2 text-label-md font-label-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="header-search" placeholder="Cari menu..." type="search"/>
+</div>
+<!-- Notification Bell -->
+<button aria-label="Notifikasi" class="relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span aria-hidden="true" class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<!-- Cart Button with Item Count Badge -->
+<button aria-label="Buka keranjang belanja" class="min-h-[44px] px-3.5 rounded-lg bg-primary-container hover:bg-inverse-primary text-text-primary font-label-lg text-label-lg flex items-center gap-2 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" id="header-cart-btn" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle>
+<path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+</svg>
+<span class="hidden sm:inline">Cart</span>
+<span class="bg-bg-primary text-primary font-caption text-caption px-2 py-0.5 rounded-full" id="header-cart-count">2</span>
+</button>
+<!-- Profile Menu -->
+<button aria-label="Menu profil pengguna" class="min-w-[44px] min-h-[44px] flex items-center gap-2 p-1 rounded-lg hover:bg-surface-secondary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<img alt="User profile avatar" class="w-9 h-9 rounded-full object-cover border border-border-slate" data-alt="A clean, modern portrait avatar of an Indonesian university student wearing a neat navy casual shirt against a soft dark blue studio background, lit with balanced corporate lighting to match the Kantin racing UIM dark-mode navy palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh4Od7zVd-lBMqljJC2N0W8tRC94AsRbYuiSlxM8-qYQBgOwwPX6wvdDSgPGlgxNUKGmuPqKjsj2LjWKu-eaNzm33D4BLbPgqTO7gxx9d1jfNwCBa90yRDK2AP0PF8VvvhXbLVQaiPPTqhHjoGIFlZ4ZB3DoY0yAlMq111ti4XLIZx49mE1R0CmEL3RU3sIIi4zyBBBglZhZcfRI_9IeiGzA8WMMLJh600qTeaYEo"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-[1600px] mx-auto px-4 md:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left/Center Content Column (8 cols on lg, 9 on xl) -->
+<div class="lg:col-span-8 xl:col-span-9 space-y-6">
+<!-- Compact Promotional / Announcement Banner -->
+<section aria-label="Pengumuman Kantin" class="bg-surface-card border border-border-slate rounded-xl p-4 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-start sm:items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-badge-processing-bg text-badge-processing-text font-caption text-caption shrink-0">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+</svg>
+            Promo Kampus
+          </span>
+<p class="font-body-md text-body-md text-text-primary">
+            Diskon 15% Paket Hemat Mahasiswa setiap jam makan siang (11:30 – 13:30 WIB) dengan pembayaran QRIS.
+          </p>
+</div>
+<span class="font-caption text-caption text-text-secondary shrink-0">Berlaku Hari Ini</span>
+</section>
+<!-- Page Heading + Open/Closed Status Badge -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-page-title-mobile text-page-title-mobile md:font-page-title md:text-page-title text-text-primary">
+            Menu Kantin Hari Ini
+          </h1>
+<p class="font-body-lg text-body-lg text-text-secondary mt-1">
+            Pesan cepat tanpa antre di Kantin Utama UIM — Gedung A.
+          </p>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-center">
+<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption">
+<span aria-hidden="true" class="w-2 h-2 rounded-full bg-badge-success-text"></span>
+            Kantin Buka • 07:00 – 17:00
+          </span>
+</div>
+</section>
+<!-- Search & Category Filter Controls -->
+<section aria-label="Filter dan Pencarian Menu" class="space-y-4">
+<div class="flex flex-col sm:flex-row gap-3">
+<div class="relative flex-1">
+<label class="sr-only" for="menu-search">Cari makanan atau minuman</label>
+<svg aria-hidden="true" class="w-5 h-5 text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+</svg>
+<input class="w-full min-h-[44px] bg-surface-secondary border border-border-slate rounded-lg pl-11 pr-4 py-2.5 font-body-md text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="menu-search" placeholder="Cari nasi goreng, es teh, ayam geprek..." type="search"/>
+</div>
+<div class="flex items-center gap-2">
+<label class="sr-only" for="sort-select">Urutkan menu</label>
+<select class="min-h-[44px] bg-surface-secondary border border-border-slate rounded-lg px-3.5 py-2 font-label-md text-label-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer" id="sort-select">
+<option value="popular">Paling Laris</option>
+<option value="price-asc">Harga Terendah</option>
+<option value="price-desc">Harga Tertinggi</option>
+</select>
+</div>
+</div>
+<!-- Category Filter Chips -->
+<div aria-label="Kategori Menu" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+<button aria-selected="true" class="category-chip min-h-[44px] px-4 py-2 rounded-full bg-primary-container text-text-primary font-label-lg text-label-lg shrink-0 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" data-category="Semua" role="tab" type="button">
+            Semua
+          </button>
+<button aria-selected="false" class="category-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary font-label-md text-label-md shrink-0 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" data-category="Makanan Berat" role="tab" type="button">
+            Makanan Berat
+          </button>
+<button aria-selected="false" class="category-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary font-label-md text-label-md shrink-0 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" data-category="Minuman" role="tab" type="button">
+            Minuman
+          </button>
+<button aria-selected="false" class="category-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary font-label-md text-label-md shrink-0 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" data-category="Camilan" role="tab" type="button">
+            Camilan
+          </button>
+<button aria-selected="false" class="category-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary font-label-md text-label-md shrink-0 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" data-category="Paket Hemat" role="tab" type="button">
+            Paket Hemat
+          </button>
+</div>
+</section>
+<!-- Responsive 3-Column Menu-Card Grid -->
+<section aria-label="Daftar Menu">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6" id="menu-grid">
+<!-- Menu Card 1 -->
+<article class="menu-card bg-surface-card border border-border-slate rounded-xl overflow-hidden card-shadow flex flex-col" data-category="Makanan Berat" data-name="Nasi Goreng Spesial UIM" data-price="18000">
+<div class="aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+<img alt="Nasi Goreng Spesial UIM" class="w-full h-full object-cover" data-alt="A freshly plated Indonesian Nasi Goreng Spesial served on a clean matte dark ceramic plate with sunny-side-up egg, sliced cucumber, tomatoes, and crispy crackers. Photographed in a modern, appetizing overhead-angle style with crisp lighting against a subtle dark navy canteen tabletop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA04YUHQdXGfkgxxPDRKEUP5Y-UfSk5WxDPxRO0lHmo52sQhBpoHCNJODz2jZVHaZTqWmUDii9okzvyr5tSqSOVwvUmxVSiP3PF3ZWUQB6-9_6Jbd0B9S_7_yFyEEnQ67Y0IFNNUdpyYJGfB7X61VRLwl_WqY9Hrh_ectOxq1FoBEjQ8ZbCfAo1GUxJQkdq5QuNamVe8fOht5XiPVotUZEBa5himYk9PryIECSaZR4"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-text-secondary">Makanan Berat</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption">Tersedia</span>
+</div>
+<h2 class="font-card-title text-card-title text-text-primary">Nasi Goreng Spesial UIM</h2>
+<p class="font-section-subtitle text-section-subtitle text-primary">Rp 18.000</p>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-inverse-primary text-text-primary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" onclick="addToCart('Nasi Goreng Spesial UIM', 18000)" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
+</svg>
+                Add to cart
+              </button>
+</div>
+</article>
+<!-- Menu Card 2 -->
+<article class="menu-card bg-surface-card border border-border-slate rounded-xl overflow-hidden card-shadow flex flex-col" data-category="Makanan Berat" data-name="Ayam Geprek Sambal Bawang" data-price="16000">
+<div class="aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+<img alt="Ayam Geprek Sambal Bawang" class="w-full h-full object-cover" data-alt="Crispy golden Indonesian Ayam Geprek topped with fiery red sambal bawang, served alongside steamed white rice and fresh basil leaves on a modern dark slate plate. Clean, high-contrast food photography with balanced studio lighting matching a dark navy UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeg8SGjHnOwbn4l3q_Zk0FFgB7kIAxe3kWNADOt2hgZc1LBguODrpHcea6muZ6Hb_9NlowJkBHd8GtpxfyZAMvtRtG9rytS6LmIXDdkOfrj3evJEqRLBa_hMK8PNXRjZ0K0lh6AHM6ZGLYLqnP1ZktzpEmfRA_akG5eLK90oidb60HJCZ-UyACvVYNOgGScTl0Tk0bClziUW8ydagAiGIyevFopPKMKzrV2r2HTtE"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-text-secondary">Makanan Berat</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption">Tersedia</span>
+</div>
+<h2 class="font-card-title text-card-title text-text-primary">Ayam Geprek Sambal Bawang</h2>
+<p class="font-section-subtitle text-section-subtitle text-primary">Rp 16.000</p>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-inverse-primary text-text-primary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" onclick="addToCart('Ayam Geprek Sambal Bawang', 16000)" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
+</svg>
+                Add to cart
+              </button>
+</div>
+</article>
+<!-- Menu Card 3 -->
+<article class="menu-card bg-surface-card border border-border-slate rounded-xl overflow-hidden card-shadow flex flex-col" data-category="Paket Hemat" data-name="Paket Hemat Mahasiswa A" data-price="20000">
+<div class="aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+<img alt="Paket Hemat Mahasiswa A" class="w-full h-full object-cover" data-alt="A complete Indonesian campus value meal tray featuring grilled chicken, steamed rice, tempeh, sambal, and a tall glass of iced sweet tea. Captured in crisp, modern commercial food photography with dark navy background accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD86nQHIKeOa8xD0yCFPXQ87Q4wNOSsNfNOoTsewqrVPetWBpQlxEWxHPEJfwVH8GywaDZq1qJjlr9EGgwSPn6AoWlo61euyyhj6U1oRLGb6II7EVTCQ-xwkDzAc5S0_Z6CNjKNwmARnX_dwlH4EglT0bKe0d9XDoSXjI9KM9HMwCM6OOE2OMx7RZSSrxB-iw8lgNi9K43jHskwxws1HAx2gEDBXxI4rmzmSpfBeQ"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-text-secondary">Paket Hemat</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption">Tersedia</span>
+</div>
+<h2 class="font-card-title text-card-title text-text-primary">Paket Hemat Mahasiswa A</h2>
+<p class="font-section-subtitle text-section-subtitle text-primary">Rp 20.000</p>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-inverse-primary text-text-primary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" onclick="addToCart('Paket Hemat Mahasiswa A', 20000)" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
+</svg>
+                Add to cart
+              </button>
+</div>
+</article>
+<!-- Menu Card 4 -->
+<article class="menu-card bg-surface-card border border-border-slate rounded-xl overflow-hidden card-shadow flex flex-col" data-category="Minuman" data-name="Es Teh Manis Jumbo" data-price="5000">
+<div class="aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+<img alt="Es Teh Manis Jumbo" class="w-full h-full object-cover" data-alt="A refreshing tall glass of Indonesian Es Teh Manis filled with crystal-clear ice cubes and amber-colored brewed tea, garnished with a fresh mint leaf. Clean studio lighting against a deep navy canteen counter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu7DPFxMVcE1Bfw8NAlPgxwpcIz0nWsHrH8Njm4GYRZfrawLXAO3r-AENuh5vzJtiB176VoXCs0eHhCMSxR0KKfNAq3dSE3dZPajIRjaLSXtVEG8kPypzhNOM0GgiAchzVICOABX6SicpUHojMOo_BaCGq7Ad0tgl4BlDLhCApodHI3r5O8YrUm-rQM9v6O2gP4SZ8CEB9S4eRe9kKMmu0hv7xtazPOG64dONw2_s"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-text-secondary">Minuman</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption">Tersedia</span>
+</div>
+<h2 class="font-card-title text-card-title text-text-primary">Es Teh Manis Jumbo</h2>
+<p class="font-section-subtitle text-section-subtitle text-primary">Rp 5.000</p>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-inverse-primary text-text-primary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" onclick="addToCart('Es Teh Manis Jumbo', 5000)" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
+</svg>
+                Add to cart
+              </button>
+</div>
+</article>
+<!-- Menu Card 5 -->
+<article class="menu-card bg-surface-card border border-border-slate rounded-xl overflow-hidden card-shadow flex flex-col" data-category="Minuman" data-name="Kopi Susu Gula Aren" data-price="12000">
+<div class="aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+<img alt="Kopi Susu Gula Aren" class="w-full h-full object-cover" data-alt="An iced Indonesian Kopi Susu Gula Aren in a clear cup showing rich layers of espresso, creamy milk, and caramelized palm sugar syrup over ice. Minimalist commercial beverage photography on a dark navy surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmCVdyYFBw8IkoIMWZR8hHUEJmbqwctkb6gO3S9JQD3ygu45q9mVyvfaU3KtOa-XnzuT9M18CJ1-JlezMRIgOoeNGatNo1CGlujs2uVfO9kNrrcQpeLyqt62-tOvXnDypX2ZQg2mjfEK521Kmc_exxeJxmoPIK9El_hF0EnsUh3DgvumaGVR4dWFX9gKNUKVmSrE9tN-UIPfOxyW5YX-dhbYjzkKDK8CSa49xjgDc"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-text-secondary">Minuman</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption">Tersedia</span>
+</div>
+<h2 class="font-card-title text-card-title text-text-primary">Kopi Susu Gula Aren</h2>
+<p class="font-section-subtitle text-section-subtitle text-primary">Rp 12.000</p>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-inverse-primary text-text-primary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" onclick="addToCart('Kopi Susu Gula Aren', 12000)" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
+</svg>
+                Add to cart
+              </button>
+</div>
+</article>
+<!-- Menu Card 6 -->
+<article class="menu-card bg-surface-card border border-border-slate rounded-xl overflow-hidden card-shadow flex flex-col" data-category="Camilan" data-name="Risol Mayo Crispy (3 pcs)" data-price="10000">
+<div class="aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+<img alt="Risol Mayo Crispy (3 pcs)" class="w-full h-full object-cover" data-alt="Three golden-brown crispy Indonesian Risol Mayo pastries arranged neatly on a dark ceramic plate with a small dipping bowl of chili sauce. Clean, appetizing studio photography with dark navy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8OyQuWT7941sy13HswEASqiqEOTdly9ULBBfANghwrsJBDz6O2C_9a1paj0tlX1NWNBVoVY5kXzQgk7fDZ2TNw1Fx3U_nFDLvY1K56y-XQyejUgglQeeRdQ5R99st8xnhp3JZGErQu0EfsU7n-pLtKv8cxBIHSM0gjqQnPuWa98FQUGE_6ZNaOWmyoufJoISZi9Eme8pUQWUZdOgai5pK-rx7dxwA-17VVD7NngM"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-text-secondary">Camilan</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-unavailable-bg text-badge-unavailable-text font-caption text-caption">Habis</span>
+</div>
+<h2 class="font-card-title text-card-title text-text-primary">Risol Mayo Crispy (3 pcs)</h2>
+<p class="font-section-subtitle text-section-subtitle text-text-secondary">Rp 10.000</p>
+</div>
+<button class="w-full min-h-[44px] bg-surface-secondary border border-border-slate text-text-secondary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 cursor-not-allowed opacity-70" disabled="" type="button">
+                Stok Habis
+              </button>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- Persistent Right-Side Cart Summary Panel -->
+<aside aria-label="Ringkasan Keranjang" class="lg:col-span-4 xl:col-span-3 bg-surface-card border border-border-slate rounded-xl p-5 card-shadow lg:sticky lg:top-22 space-y-5">
+<div class="flex items-center justify-between border-b border-border-slate pb-3">
+<div class="flex items-center gap-2">
+<svg aria-hidden="true" class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle>
+<path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+</svg>
+<h2 class="font-card-title text-card-title text-text-primary">Keranjang Anda</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-secondary text-primary font-caption text-caption" id="cart-item-badge">2 item</span>
+</div>
+<!-- Cart Items List -->
+<div class="space-y-3 max-h-[360px] overflow-y-auto pr-1" id="cart-items-container">
+<!-- Populated by JS -->
+</div>
+<!-- Subtotal & Checkout CTA -->
+<div class="border-t border-border-slate pt-4 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-text-secondary">Subtotal</span>
+<span class="font-section-subtitle text-section-subtitle text-text-primary" id="cart-subtotal">Rp 23.000</span>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-inverse-primary text-text-primary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" id="checkout-btn" type="button">
+          Checkout
+          <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+</svg>
+</button>
+</div>
+</aside>
+</main>
+<!-- Mobile Bottom Navigation Bar -->
+<nav aria-label="Navigasi Mobile" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-bg-sidebar nav-shadow px-2 py-1.5 flex items-center justify-around">
+<a aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] text-primary font-caption text-caption" href="#">
+<svg aria-hidden="true" class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+</svg>
+      Menu
+    </a>
+<a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] text-text-secondary hover:text-text-primary font-caption text-caption" href="#">
+<svg aria-hidden="true" class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect>
+</svg>
+      Orders
+    </a>
+<a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] text-text-secondary hover:text-text-primary font-caption text-caption" href="#">
+<svg aria-hidden="true" class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+</svg>
+      Checkout
+    </a>
+</nav>
+<script>
+    const cart = [
+      { name: 'Nasi Goreng Spesial UIM', price: 18000, qty: 1 },
+      { name: 'Es Teh Manis Jumbo', price: 5000, qty: 1 }
+    ];
+
+    function formatRupiah(amount) {
+      return 'Rp ' + amount.toLocaleString('id-ID');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const headerCountEl = document.getElementById('header-cart-count');
+      const badgeEl = document.getElementById('cart-item-badge');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      headerCountEl.textContent = totalItems;
+      badgeEl.textContent = `${totalItems} item`;
+      subtotalEl.textContent = formatRupiah(subtotal);
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="font-body-md text-body-md text-text-secondary text-center py-6">Keranjang masih kosong.</p>`;
+        checkoutBtn.disabled = true;
+        checkoutBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      checkoutBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-surface-secondary border border-border-slate rounded-lg p-3 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-label-lg text-label-lg text-text-primary">${item.name}</p>
+              <p class="font-caption text-caption text-text-secondary">${formatRupiah(item.price)}</p>
+            </div>
+            <button type="button" onclick="removeFromCart(${idx})" aria-label="Hapus ${item.name}" class="min-w-[32px] min-h-[32px] px-2 rounded-lg bg-danger-red text-text-primary font-caption text-caption flex items-center justify-center hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary">
+              Hapus
+            </button>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="updateQty(${idx}, -1)" aria-label="Kurangi jumlah ${item.name}" class="w-8 h-8 rounded-lg bg-surface-card border border-border-slate text-text-primary flex items-center justify-center hover:bg-surface-bright focus:outline-none focus:ring-2 focus:ring-primary-container">-</button>
+              <span class="font-label-md text-label-md text-text-primary w-6 text-center">${item.qty}</span>
+              <button type="button" onclick="updateQty(${idx}, 1)" aria-label="Tambah jumlah ${item.name}" class="w-8 h-8 rounded-lg bg-surface-card border border-border-slate text-text-primary flex items-center justify-center hover:bg-surface-bright focus:outline-none focus:ring-2 focus:ring-primary-container">+</button>
+            </div>
+            <span class="font-label-lg text-label-lg text-primary">${formatRupiah(item.price * item.qty)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    // Category & Search Filtering
+    let activeCategory = 'Semua';
+    const chips = document.querySelectorAll('.category-chip');
+    const searchInput = document.getElementById('menu-search');
+    const cards = document.querySelectorAll('.menu-card');
+
+    function filterMenu() {
+      const query = searchInput.value.trim().toLowerCase();
+      cards.forEach(card => {
+        const cat = card.dataset.category;
+        const name = card.dataset.name.toLowerCase();
+        const matchesCat = activeCategory === 'Semua' || cat === activeCategory;
+        const matchesSearch = name.includes(query);
+        card.classList.toggle('hidden', !(matchesCat && matchesSearch));
+      });
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeCategory = chip.dataset.category;
+        chips.forEach(c => {
+          const isSelected = c === chip;
+          c.setAttribute('aria-selected', isSelected);
+          c.className = isSelected
+            ? 'category-chip min-h-[44px] px-4 py-2 rounded-full bg-primary-container text-text-primary font-label-lg text-label-lg shrink-0 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary'
+            : 'category-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary font-label-md text-label-md shrink-0 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container';
+        });
+        filterMenu();
+      });
+    });
+
+    searchInput.addEventListener('input', filterMenu);
+
+    renderCart();
+  </script>
+</body></html>

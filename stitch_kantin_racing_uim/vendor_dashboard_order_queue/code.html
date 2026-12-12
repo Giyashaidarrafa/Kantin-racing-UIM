@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kantin racing UIM — Vendor Dashboard &amp; Order Queue</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "badge-ready-text": "#6B21A8",
+            "surface-bright": "#283956",
+            "on-tertiary": "#472a00",
+            "badge-danger-text": "#991B1B",
+            "on-tertiary-container": "#ffeedd",
+            "inverse-on-surface": "#1f314d",
+            "on-surface-variant": "#c3c6d7",
+            "bg-sidebar": "#0B2345",
+            "outline-variant": "#434655",
+            "on-background": "#d6e3ff",
+            "danger-red": "#DC2626",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#00174b",
+            "surface-container": "#0c203b",
+            "surface-container-low": "#081c37",
+            "surface-secondary": "#163861",
+            "badge-success-text": "#166534",
+            "secondary-container": "#00b954",
+            "border-slate": "#29476B",
+            "tertiary-fixed": "#ffddb8",
+            "inverse-primary": "#0053db",
+            "primary": "#b4c5ff",
+            "surface-container-highest": "#243551",
+            "badge-pending-text": "#854D0E",
+            "surface-tint": "#b4c5ff",
+            "badge-unavailable-text": "#334155",
+            "surface-card": "#102D54",
+            "secondary-fixed": "#6bff8f",
+            "on-secondary-container": "#004119",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary-container": "#eeefff",
+            "on-secondary": "#003915",
+            "on-tertiary-fixed-variant": "#653e00",
+            "inverse-surface": "#d6e3ff",
+            "badge-processing-text": "#1D4ED8",
+            "primary-container": "#2563eb",
+            "on-secondary-fixed-variant": "#005321",
+            "surface-variant": "#243551",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#00132e",
+            "text-secondary": "#C2D0E2",
+            "bg-primary": "#071B36",
+            "badge-success-bg": "#DCFCE7",
+            "badge-ready-bg": "#F3E8FF",
+            "surface-container-lowest": "#000e25",
+            "on-error": "#690005",
+            "error-container": "#93000a",
+            "on-surface": "#d6e3ff",
+            "primary-fixed": "#dbe1ff",
+            "surface": "#00132e",
+            "outline": "#8d90a0",
+            "tertiary": "#ffb95f",
+            "secondary-fixed-dim": "#4ae176",
+            "tertiary-fixed-dim": "#ffb95f",
+            "badge-processing-bg": "#DBEAFE",
+            "background": "#00132e",
+            "on-secondary-fixed": "#002109",
+            "error": "#ffb4ab",
+            "on-primary": "#002a78",
+            "badge-pending-bg": "#FEF9C3",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-container": "#996100",
+            "secondary": "#4ae176",
+            "badge-unavailable-bg": "#E2E8F0",
+            "badge-danger-bg": "#FEE2E2",
+            "surface-container-high": "#182a46",
+            "text-primary": "#F8FAFC"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "page-title": ["\"Inter, Roboto, sans-serif\""],
+            "card-title": ["\"Inter, Roboto, sans-serif\""],
+            "page-title-mobile": ["\"Inter, Roboto, sans-serif\""],
+            "section-title": ["\"Inter, Roboto, sans-serif\""],
+            "body-lg": ["\"Inter, Roboto, sans-serif\""],
+            "label-md": ["\"Inter, Roboto, sans-serif\""],
+            "label-lg": ["\"Inter, Roboto, sans-serif\""],
+            "body-md": ["\"Inter, Roboto, sans-serif\""],
+            "caption": ["\"Inter, Roboto, sans-serif\""],
+            "section-subtitle": ["\"Inter, Roboto, sans-serif\""]
+          },
+          "fontSize": {
+            "page-title": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "card-title": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "page-title-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "section-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "section-subtitle": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #071B36;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #29476B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-bg-primary text-text-primary font-body-lg antialiased selection:bg-primary-container selection:text-text-primary">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/70 z-30 hidden md:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar (Fixed 220px Left Sidebar) -->
+<aside class="fixed left-0 top-0 h-screen w-[220px] flex flex-col justify-between p-4 z-40 bg-bg-sidebar dark:bg-bg-sidebar border-r border-border-slate dark:border-border-slate -translate-x-full md:translate-x-0 transition-transform duration-200" id="sidebar">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-text-primary text-[20px]" data-icon="restaurant_menu">restaurant_menu</span>
+</div>
+<div class="min-w-0">
+<div class="text-card-title font-card-title text-text-primary dark:text-text-primary truncate leading-tight">Kantin racing UIM</div>
+<div class="text-caption font-caption text-text-secondary truncate">Operations Portal</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Sidebar Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md bg-primary-container dark:bg-primary-container text-text-primary dark:text-text-primary rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#order-queue">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span>Order Queue</span>
+</div>
+<span class="px-2 py-0.5 text-caption font-caption rounded-full bg-badge-pending-bg text-badge-pending-text font-semibold">12</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#menu-availability">
+<span class="material-symbols-outlined text-[20px]" data-icon="restaurant_menu">restaurant_menu</span>
+<span>Menu Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>Users &amp; Roles</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-4 border-t border-border-slate flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span>Help &amp; Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="md:pl-[220px] min-h-screen flex flex-col">
+<!-- TopNavBar (64px Top Header) -->
+<header class="sticky top-0 z-30 h-16 bg-bg-primary dark:bg-bg-primary border-b border-border-slate dark:border-border-slate px-4 md:px-6 flex justify-between items-center gap-4">
+<div class="flex items-center gap-3">
+<button aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-text-secondary hover:bg-surface-secondary hover:text-text-primary min-w-[44px] min-h-[44px] flex items-center justify-center" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="hidden sm:flex items-center gap-2 text-label-md font-label-md text-text-secondary">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="storefront">storefront</span>
+<span class="text-text-primary font-semibold">Kantin Racing 01</span>
+<span>•</span>
+<span>Main Campus</span>
+</div>
+</div>
+<!-- Right Controls: Search, Notifications, Vendor Profile -->
+<div class="flex items-center gap-3 md:gap-4 flex-1 justify-end max-w-2xl">
+<!-- Search Bar -->
+<div class="relative flex-1 max-w-xs sm:max-w-sm">
+<span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="search">search</span>
+<input class="w-full h-10 pl-9 pr-3 bg-surface-secondary border border-border-slate rounded-lg text-label-md font-label-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="order-search" placeholder="Search order code, item, or customer..." type="text"/>
+</div>
+<!-- Notifications -->
+<button aria-label="Notifications" class="relative p-2 rounded-lg bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger-red"></span>
+</button>
+<!-- Vendor Profile -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-border-slate">
+<img class="w-9 h-9 rounded-full object-cover border border-border-slate shrink-0" data-alt="Portrait of a friendly Indonesian canteen vendor manager wearing a clean navy apron and smiling warmly inside a modern campus cafeteria kitchen, illuminated by soft natural daylight, rendered in a crisp corporate editorial photography style matching a deep navy blue operational interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyaXlgm5m4O2Uro4-6dOCPTWqeS3yLN-tG2Ab37q7gG4gEmLpJQYXSl-M7iBCgeALAcjG8quylpHsjZR99AExfKaV1HoFYlzexAfVvhp0l5mu0F_wzlDuh55a0qIntH2wUh_igPvn1B1Tl473_ktg6qEqc8pN1VmIxtC_HMe9m5ZY1Z-U2AUqmMc3s0A_uU7tf_B5cz0yVapkqZv4SLw9B1pveK2jyodaXiaNjWyk"/>
+<div class="hidden lg:block leading-tight">
+<div class="text-label-md font-label-md text-text-primary">Budi Santoso</div>
+<div class="text-caption font-caption text-text-secondary">Vendor Admin</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-4 md:p-6 space-y-6 max-w-[1440px] w-full mx-auto">
+<!-- Compact Operational Announcement Strip -->
+<div class="bg-surface-card border border-border-slate rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 card-shadow">
+<div class="flex items-center gap-3 min-w-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-text-primary text-caption font-caption font-semibold shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="campaign">campaign</span>
+<span>Operational Notice</span>
+</span>
+<p class="text-label-md font-label-md text-text-secondary truncate">
+            Peak lunch hour rush: 11:30 – 13:30 WIB • Ensure <span class="text-text-primary font-semibold">Nasi Goreng Spesial</span> &amp; <span class="text-text-primary font-semibold">Es Teh Manis</span> stock is updated.
+          </p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-badge-processing-bg text-badge-processing-text text-caption font-caption font-semibold">QRIS &amp; Cash Active</span>
+</div>
+</div>
+<!-- Dashboard Header -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-caption font-caption text-text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span>Wed, 08 Oct 2026 • 11:42 WIB</span>
+</div>
+<h1 class="text-page-title-mobile md:text-page-title font-page-title-mobile md:font-page-title text-text-primary">
+            Good Morning, Budi Santoso
+          </h1>
+<p class="text-label-md font-label-md text-text-secondary mt-0.5">
+            Kantin Racing 01 • Main Campus Canteen Operations
+          </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-badge-success-bg text-badge-success-text text-label-md font-label-md font-semibold transition-colors duration-150" id="store-status-btn" onclick="toggleStoreStatus()" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-badge-success-text"></span>
+<span id="store-status-text">Open • Accepting Orders</span>
+</button>
+</div>
+</section>
+<!-- KPI Row (4 Compact #102D54 Cards) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1: New Orders -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-4 md:p-5 card-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-text-secondary">New Orders</span>
+<div class="w-9 h-9 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications_active">notifications_active</span>
+</div>
+</div>
+<div>
+<div class="text-page-title font-page-title text-text-primary" id="kpi-new-count">12</div>
+<div class="flex items-center gap-1.5 mt-1 text-caption font-caption text-secondary">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>+4 in last 15 mins</span>
+</div>
+</div>
+</div>
+<!-- KPI 2: Active Orders -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-4 md:p-5 card-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-text-secondary">Active Orders</span>
+<div class="w-9 h-9 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="cooking">cooking</span>
+</div>
+</div>
+<div>
+<div class="text-page-title font-page-title text-text-primary" id="kpi-active-count">18</div>
+<div class="flex items-center gap-1.5 mt-1 text-caption font-caption text-text-secondary">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span>Avg prep time: 8 mins</span>
+</div>
+</div>
+</div>
+<!-- KPI 3: Ready for Pickup -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-4 md:p-5 card-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-text-secondary">Ready for Pickup</span>
+<div class="w-9 h-9 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="takeout_dining">takeout_dining</span>
+</div>
+</div>
+<div>
+<div class="text-page-title font-page-title text-text-primary" id="kpi-ready-count">6</div>
+<div class="flex items-center gap-1.5 mt-1 text-caption font-caption text-tertiary">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+<span>2 waiting &gt; 10 mins</span>
+</div>
+</div>
+</div>
+<!-- KPI 4: Today's Recorded Sales -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-4 md:p-5 card-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-text-secondary">Today's Recorded Sales</span>
+<div class="w-9 h-9 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+</div>
+</div>
+<div>
+<div class="text-section-title font-section-title text-text-primary">Rp 2.450.000</div>
+<div class="flex items-center gap-1.5 mt-1 text-caption font-caption text-secondary">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>+14% vs. yesterday</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Grid (Bento Layout: 8 Cols Order Queue + 4 Cols Activity & Menu) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left/Main Column: Order Queue -->
+<div class="lg:col-span-8 bg-surface-card border border-border-slate rounded-xl card-shadow overflow-hidden" id="order-queue">
+<!-- Header & Tabs -->
+<div class="p-4 md:p-6 border-b border-border-slate flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-card-title font-card-title text-text-primary">Order Queue</h2>
+<p class="text-caption font-caption text-text-secondary mt-0.5">Manage incoming campus orders and pickup handoffs</p>
+</div>
+<!-- Filter Tabs -->
+<div class="flex flex-wrap items-center gap-1.5 bg-surface-secondary p-1 rounded-lg border border-border-slate" role="tablist">
+<button class="order-tab px-3 py-1.5 rounded-md text-label-md font-label-md bg-primary-container text-text-primary transition-colors duration-150" onclick="filterOrders('New', this)" type="button">
+                New (4)
+              </button>
+<button class="order-tab px-3 py-1.5 rounded-md text-label-md font-label-md text-text-secondary hover:text-text-primary transition-colors duration-150" onclick="filterOrders('In Progress', this)" type="button">
+                In Progress (3)
+              </button>
+<button class="order-tab px-3 py-1.5 rounded-md text-label-md font-label-md text-text-secondary hover:text-text-primary transition-colors duration-150" onclick="filterOrders('Ready', this)" type="button">
+                Ready (2)
+              </button>
+<button class="order-tab px-3 py-1.5 rounded-md text-label-md font-label-md text-text-secondary hover:text-text-primary transition-colors duration-150" onclick="filterOrders('Completed', this)" type="button">
+                Completed (2)
+              </button>
+</div>
+</div>
+<!-- Order List Container -->
+<div class="divide-y divide-border-slate" id="order-list">
+<!-- Orders rendered via JS for clean tab switching and instant actions -->
+</div>
+</div>
+<!-- Right Column: Recent Activity & Menu Availability -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Recent Activity -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-4 md:p-5 card-shadow">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-card-title font-card-title text-text-primary">Recent Activity</h2>
+<a class="text-caption font-caption text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-badge-ready-bg text-badge-ready-text flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="takeout_dining">takeout_dining</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-label-md font-label-md text-text-primary truncate">#KRM-1041 marked Ready</p>
+<p class="text-caption font-caption text-text-secondary">Pickup counter 1 • 2m ago</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-badge-success-bg text-badge-success-text flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="payments">payments</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-label-md font-label-md text-text-primary truncate">#KRM-1040 payment recorded</p>
+<p class="text-caption font-caption text-text-secondary">Rp 35.000 (Cash) • 6m ago</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-badge-processing-bg text-badge-processing-text flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="cooking">cooking</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-label-md font-label-md text-text-primary truncate">#KRM-1039 accepted by kitchen</p>
+<p class="text-caption font-caption text-text-secondary">Est. 8 mins • 11m ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Menu Availability Quick Toggles -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-4 md:p-5 card-shadow" id="menu-availability">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-card-title font-card-title text-text-primary">Menu Availability</h2>
+<p class="text-caption font-caption text-text-secondary">Quick stock toggles</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary text-[20px]" data-icon="tune">tune</span>
+</div>
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="min-w-0">
+<div class="text-label-md font-label-md text-text-primary truncate">Nasi Goreng Spesial</div>
+<div class="text-caption font-caption text-text-secondary">Rp 18.000</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-bg-primary border border-border-slate rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-text-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="min-w-0">
+<div class="text-label-md font-label-md text-text-primary truncate">Ayam Geprek Sambal Matah</div>
+<div class="text-caption font-caption text-text-secondary">Rp 22.000</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-bg-primary border border-border-slate rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-text-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="min-w-0">
+<div class="text-label-md font-label-md text-text-primary truncate">Mie Goreng Jawa</div>
+<div class="text-caption font-caption text-text-secondary">Rp 16.000</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-bg-primary border border-border-slate rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-text-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="min-w-0">
+<div class="text-label-md font-label-md text-text-primary truncate">Es Teh Manis</div>
+<div class="text-caption font-caption text-text-secondary">Rp 5.000</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-bg-primary border border-border-slate rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-text-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const ordersData = [
+      { id: '#KRM-1045', items: '2x Nasi Goreng Spesial, 2x Es Teh Manis', customer: 'Ahmad Fauzi (Student)', pickup: '12:00 WIB', elapsed: '2m ago', total: 'Rp 46.000', status: 'New', payment: 'Unpaid (Cash at Pickup)' },
+      { id: '#KRM-1044', items: '1x Ayam Geprek Sambal Matah, 1x Es Jeruk', customer: 'Siti Aminah (Lecturer)', pickup: '12:05 WIB', elapsed: '4m ago', total: 'Rp 29.000', status: 'New', payment: 'Paid (QRIS)' },
+      { id: '#KRM-1043', items: '3x Nasi Goreng Spesial', customer: 'Rizky Pratama (Student)', pickup: '12:15 WIB', elapsed: '6m ago', total: 'Rp 54.000', status: 'New', payment: 'Unpaid (Cash at Pickup)' },
+      { id: '#KRM-1042', items: '1x Ayam Geprek Sambal Matah, 1x Es Teh Manis', customer: 'Dewi Lestari (Staff)', pickup: '12:10 WIB', elapsed: '8m ago', total: 'Rp 27.000', status: 'New', payment: 'Paid (QRIS)' },
+      { id: '#KRM-1041', items: '2x Ayam Geprek Sambal Matah, 2x Es Teh Manis', customer: 'Bima Sakti (Student)', pickup: '11:55 WIB', elapsed: '12m ago', total: 'Rp 54.000', status: 'In Progress', payment: 'Paid (QRIS)' },
+      { id: '#KRM-1040', items: '1x Nasi Goreng Spesial', customer: 'Nadia Putri (Student)', pickup: '11:50 WIB', elapsed: '15m ago', total: 'Rp 18.000', status: 'In Progress', payment: 'Unpaid (Cash at Pickup)' },
+      { id: '#KRM-1039', items: '2x Es Teh Manis, 1x Ayam Geprek Sambal Matah', customer: 'Hendra Wijaya (Lecturer)', pickup: '11:50 WIB', elapsed: '18m ago', total: 'Rp 32.000', status: 'In Progress', payment: 'Paid (QRIS)' },
+      { id: '#KRM-1038', items: '1x Nasi Goreng Spesial, 1x Es Teh Manis', customer: 'Putri Ayu (Student)', pickup: '11:40 WIB', elapsed: '22m ago', total: 'Rp 23.000', status: 'Ready', payment: 'Unpaid (Cash at Pickup)' },
+      { id: '#KRM-1037', items: '2x Ayam Geprek Sambal Matah', customer: 'Fajar Nugroho (Staff)', pickup: '11:35 WIB', elapsed: '25m ago', total: 'Rp 44.000', status: 'Ready', payment: 'Paid (QRIS)' },
+      { id: '#KRM-1036', items: '1x Nasi Goreng Spesial', customer: 'Eko Prasetyo (Student)', pickup: '11:20 WIB', elapsed: '35m ago', total: 'Rp 18.000', status: 'Completed', payment: 'Paid (Cash)' },
+      { id: '#KRM-1035', items: '3x Es Teh Manis', customer: 'Maya Sari (Student)', pickup: '11:15 WIB', elapsed: '40m ago', total: 'Rp 15.000', status: 'Completed', payment: 'Paid (QRIS)' }
+    ];
+
+    let currentTab = 'New';
+
+    function getStatusBadge(status) {
+      switch (status) {
+        case 'New':
+          return '<span class="px-2.5 py-0.5 rounded-full bg-badge-pending-bg text-badge-pending-text text-caption font-caption font-semibold">New</span>';
+        case 'In Progress':
+          return '<span class="px-2.5 py-0.5 rounded-full bg-badge-processing-bg text-badge-processing-text text-caption font-caption font-semibold">In Progress</span>';
+        case 'Ready':
+          return '<span class="px-2.5 py-0.5 rounded-full bg-badge-ready-bg text-badge-ready-text text-caption font-caption font-semibold">Ready for Pickup</span>';
+        case 'Completed':
+          return '<span class="px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text text-caption font-caption font-semibold">Completed</span>';
+        default:
+          return '';
+      }
+    }
+
+    function renderOrders() {
+      const container = document.getElementById('order-list');
+      const query = document.getElementById('order-search').value.toLowerCase();
+      const filtered = ordersData.filter(o => o.status === currentTab && (
+        o.id.toLowerCase().includes(query) ||
+        o.items.toLowerCase().includes(query) ||
+        o.customer.toLowerCase().includes(query)
+      ));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-text-secondary text-label-md font-label-md">No orders found in ${currentTab}.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(order => `
+        <div class="p-4 md:p-5 hover:bg-surface-secondary/50 transition-colors duration-150 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="text-card-title font-card-title text-text-primary">${order.id}</span>
+              ${getStatusBadge(order.status)}
+              <span class="text-caption font-caption text-text-secondary">• ${order.elapsed}</span>
+            </div>
+            <div class="text-card-title font-card-title text-text-primary">${order.total}</div>
+          </div>
+
+          <div class="text-body-md font-body-md text-text-primary">${order.items}</div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 text-caption font-caption text-text-secondary">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]" data-icon="person">person</span>
+                ${order.customer}
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]" data-icon="schedule">schedule</span>
+                Pickup: ${order.pickup}
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]" data-icon="payments">payments</span>
+                ${order.payment}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${order.status === 'New' ? `
+                <button type="button" onclick="updateOrderStatus('${order.id}', 'In Progress')" class="px-3.5 py-2 min-h-[44px] rounded-lg bg-primary-container text-text-primary text-label-md font-label-md font-semibold hover:opacity-90 transition-opacity">Accept</button>
+                <button type="button" onclick="updateOrderStatus('${order.id}', 'Completed')" class="px-3.5 py-2 min-h-[44px] rounded-lg bg-danger-red text-text-primary text-label-md font-label-md font-semibold hover:opacity-90 transition-opacity">Reject</button>
+              ` : ''}
+              ${order.status === 'In Progress' ? `
+                <button type="button" onclick="updateOrderStatus('${order.id}', 'Ready')" class="px-3.5 py-2 min-h-[44px] rounded-lg bg-primary-container text-text-primary text-label-md font-label-md font-semibold hover:opacity-90 transition-opacity">Mark Ready</button>
+              ` : ''}
+              ${order.status === 'Ready' ? `
+                <button type="button" onclick="updateOrderStatus('${order.id}', 'Completed')" class="px-3.5 py-2 min-h-[44px] rounded-lg bg-surface-secondary border border-border-slate text-text-primary text-label-md font-label-md font-semibold hover:bg-surface-bright transition-colors">Record Payment</button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterOrders(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll('.order-tab').forEach(el => {
+        el.classList.remove('bg-primary-container', 'text-text-primary');
+        el.classList.add('text-text-secondary');
+      });
+      btn.classList.add('bg-primary-container', 'text-text-primary');
+      btn.classList.remove('text-text-secondary');
+      renderOrders();
+    }
+
+    function updateOrderStatus(id, newStatus) {
+      const order = ordersData.find(o => o.id === id);
+      if (order) {
+        order.status = newStatus;
+        renderOrders();
+      }
+    }
+
+    function toggleStoreStatus() {
+      const btn = document.getElementById('store-status-btn');
+      const text = document.getElementById('store-status-text');
+      const isOpen = text.textContent.includes('Open');
+      if (isOpen) {
+        btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-badge-danger-bg text-badge-danger-text text-label-md font-label-md font-semibold transition-colors duration-150';
+        btn.querySelector('span:first-child').className = 'w-2.5 h-2.5 rounded-full bg-badge-danger-text';
+        text.textContent = 'Closed • Paused';
+      } else {
+        btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-badge-success-bg text-badge-success-text text-label-md font-label-md font-semibold transition-colors duration-150';
+        btn.querySelector('span:first-child').className = 'w-2.5 h-2.5 rounded-full bg-badge-success-text';
+        text.textContent = 'Open • Accepting Orders';
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    document.getElementById('order-search').addEventListener('input', renderOrders);
+    renderOrders();
+  </script>
+</body></html>

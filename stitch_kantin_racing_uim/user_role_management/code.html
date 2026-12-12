@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User &amp; Role Management — Kantin racing UIM</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "badge-ready-text": "#6B21A8",
+            "surface-bright": "#283956",
+            "on-tertiary": "#472a00",
+            "badge-danger-text": "#991B1B",
+            "on-tertiary-container": "#ffeedd",
+            "inverse-on-surface": "#1f314d",
+            "on-surface-variant": "#c3c6d7",
+            "bg-sidebar": "#0B2345",
+            "outline-variant": "#434655",
+            "on-background": "#d6e3ff",
+            "danger-red": "#DC2626",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#00174b",
+            "surface-container": "#0c203b",
+            "surface-container-low": "#081c37",
+            "surface-secondary": "#163861",
+            "badge-success-text": "#166534",
+            "secondary-container": "#00b954",
+            "border-slate": "#29476B",
+            "tertiary-fixed": "#ffddb8",
+            "inverse-primary": "#0053db",
+            "primary": "#b4c5ff",
+            "surface-container-highest": "#243551",
+            "badge-pending-text": "#854D0E",
+            "surface-tint": "#b4c5ff",
+            "badge-unavailable-text": "#334155",
+            "surface-card": "#102D54",
+            "secondary-fixed": "#6bff8f",
+            "on-secondary-container": "#004119",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary-container": "#eeefff",
+            "on-secondary": "#003915",
+            "on-tertiary-fixed-variant": "#653e00",
+            "inverse-surface": "#d6e3ff",
+            "badge-processing-text": "#1D4ED8",
+            "primary-container": "#2563eb",
+            "on-secondary-fixed-variant": "#005321",
+            "surface-variant": "#243551",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#00132e",
+            "text-secondary": "#C2D0E2",
+            "bg-primary": "#071B36",
+            "badge-success-bg": "#DCFCE7",
+            "badge-ready-bg": "#F3E8FF",
+            "surface-container-lowest": "#000e25",
+            "on-error": "#690005",
+            "error-container": "#93000a",
+            "on-surface": "#d6e3ff",
+            "primary-fixed": "#dbe1ff",
+            "surface": "#00132e",
+            "outline": "#8d90a0",
+            "tertiary": "#ffb95f",
+            "secondary-fixed-dim": "#4ae176",
+            "tertiary-fixed-dim": "#ffb95f",
+            "badge-processing-bg": "#DBEAFE",
+            "background": "#00132e",
+            "on-secondary-fixed": "#002109",
+            "error": "#ffb4ab",
+            "on-primary": "#002a78",
+            "badge-pending-bg": "#FEF9C3",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-container": "#996100",
+            "secondary": "#4ae176",
+            "badge-unavailable-bg": "#E2E8F0",
+            "badge-danger-bg": "#FEE2E2",
+            "surface-container-high": "#182a46",
+            "text-primary": "#F8FAFC"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "page-title": ["\"Inter, Roboto, sans-serif\""],
+            "card-title": ["\"Inter, Roboto, sans-serif\""],
+            "page-title-mobile": ["\"Inter, Roboto, sans-serif\""],
+            "section-title": ["\"Inter, Roboto, sans-serif\""],
+            "body-lg": ["\"Inter, Roboto, sans-serif\""],
+            "label-md": ["\"Inter, Roboto, sans-serif\""],
+            "label-lg": ["\"Inter, Roboto, sans-serif\""],
+            "body-md": ["\"Inter, Roboto, sans-serif\""],
+            "caption": ["\"Inter, Roboto, sans-serif\""],
+            "section-subtitle": ["\"Inter, Roboto, sans-serif\""]
+          },
+          "fontSize": {
+            "page-title": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "card-title": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "page-title-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "section-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "section-subtitle": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary text-text-primary font-body-lg antialiased min-h-screen">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/70 z-30 hidden md:hidden" id="sidebarBackdrop" onclick="toggleMobileSidebar()"></div>
+<!-- SideNavBar (Fixed 220px deep-navy sidebar) -->
+<aside class="fixed left-0 top-0 h-screen w-[220px] flex flex-col justify-between p-4 z-40 bg-bg-sidebar dark:bg-bg-sidebar border-r border-border-slate dark:border-border-slate -translate-x-full md:translate-x-0 transition-transform duration-200" id="sideNavBar">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+</div>
+<div class="min-w-0">
+<p class="text-card-title font-card-title text-text-primary dark:text-text-primary truncate">Kantin racing UIM</p>
+<p class="text-caption font-caption text-text-secondary truncate">Operations Portal</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Sidebar Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Order Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+<span>Menu Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Analytics</span>
+</a>
+<!-- Active Tab: Users & Roles -->
+<a aria-current="page" class="flex items-center gap-3 px-3 min-h-[44px] text-label-md font-label-md bg-primary-container dark:bg-primary-container text-text-primary dark:text-text-primary rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Users &amp; Roles</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Section -->
+<div class="flex flex-col gap-3 pt-4 border-t border-border-slate">
+<a class="flex items-center gap-3 px-3 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span>Help &amp; Support</span>
+</a>
+<div class="flex items-center gap-3 px-2 py-1.5 rounded-lg bg-surface-secondary/60 border border-border-slate">
+<img alt="Operator profile avatar" class="w-8 h-8 rounded-full object-cover shrink-0 border border-border-slate" data-alt="Portrait of a campus canteen operations administrator in smart casual attire, framed inside a clean circular avatar against a deep navy corporate background with soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV9-Xm9NeIH3lEj-olTZCal-Z_ye2fWORoNXGqXnlmgu1toP1_Q703JiIWxkKXFqt8ptsuMocveKbX1Im0ZBmAlYad5Z7_N_-sLeMVpCN5Yma8g5QYfwdYYMB1JbuKtM8hOfVxT-RK5X3pKhknTRB8Its273JEyKueTbNVCbqhtK_12iWIvr6LUD7-LyqsTfCv7_IgfHMeYI1ymBoQr6RjzKa1iHBD5l43XriZTfM"/>
+<div class="min-w-0">
+<p class="text-label-md font-label-md text-text-primary truncate">Admin UIM</p>
+<p class="text-caption font-caption text-text-secondary truncate">System Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper (offset by 220px on desktop) -->
+<div class="md:pl-[220px] min-h-screen flex flex-col">
+<!-- TopNavBar (64px height) -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full h-16 px-4 md:px-6 bg-bg-primary dark:bg-bg-primary border-b border-border-slate dark:border-border-slate">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle -->
+<button aria-label="Open navigation menu" class="md:hidden flex items-center justify-center w-11 h-11 rounded-lg text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150" onclick="toggleMobileSidebar()" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<span class="text-section-subtitle font-section-subtitle text-text-primary dark:text-text-primary md:hidden">Kantin racing UIM</span>
+<!-- Desktop TopNavBar Links -->
+<nav aria-label="Top Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-label-md font-label-md text-text-secondary dark:text-text-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">Menu</a>
+<a class="text-label-md font-label-md text-text-secondary dark:text-text-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">Orders</a>
+<a class="text-label-md font-label-md text-text-secondary dark:text-text-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">Checkout</a>
+</nav>
+</div>
+<!-- Right Cluster: Search, Notifications, Cart, Profile -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center bg-surface-secondary border border-border-slate rounded-lg px-3 h-10 w-56 lg:w-64 focus-within:ring-2 focus-within:ring-primary-container">
+<span class="material-symbols-outlined text-[18px] text-text-secondary mr-2">search</span>
+<input class="bg-transparent border-none p-0 text-label-md font-label-md text-text-primary placeholder:text-text-secondary focus:ring-0 w-full" placeholder="Quick search..." type="text"/>
+</div>
+<button aria-label="Notifications" class="relative flex items-center justify-center w-11 h-11 rounded-lg text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-danger-red"></span>
+</button>
+<button class="hidden sm:inline-flex items-center gap-2 px-3.5 h-10 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary hover:bg-surface-bright transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+<span>Cart</span>
+</button>
+<img alt="User profile avatar" class="w-9 h-9 rounded-full object-cover border border-border-slate shrink-0" data-alt="Professional headshot of a university canteen administrator in a dark navy setting, crisp studio lighting, modern corporate minimalism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACU2R42lJU1z552LsnQd7Jho3c5UGy9kLhGTlbNmMPypabtE149iSrdLPfY4VoF4b-fuG5yyAi1jvnH5m_MATP_vBGvk7-zGaikiiakixtIr6jIbzSKhn8BlFr589gBYieLDtax8vAfcJ21qKy2Nu49-_1eraJcSUpNehBBbs1DJalSy21gq3gcbE6bTS4xpYikp0cqUyFvOb6X7Z9-sq0m11bAUnXBtKao9PBUuA"/>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 md:p-6 space-y-6">
+<!-- Page Header & Primary Action -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-page-title-mobile font-page-title-mobile md:text-page-title md:font-page-title text-text-primary">User &amp; Role Management</h1>
+<p class="text-label-md font-label-md text-text-secondary mt-1">Manage campus accounts, vendor canteen assignments, and access roles for Kantin racing UIM.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-lg bg-primary-container text-text-primary text-label-lg font-label-lg hover:bg-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-bg-primary transition-colors duration-150 shrink-0" onclick="openAddUserForm()" type="button">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Add user</span>
+</button>
+</div>
+<!-- Filter & Search Bar Card -->
+<section class="bg-surface-card border border-border-slate rounded-xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+<!-- Search by name/email -->
+<div class="lg:col-span-6">
+<label class="block text-caption font-caption text-text-secondary mb-1.5" for="searchInput">Search by name or campus email</label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="searchInput" oninput="filterUsers()" placeholder="e.g. Budi Santoso or @uim.ac.id" type="text"/>
+</div>
+</div>
+<!-- Role Filter -->
+<div class="lg:col-span-3">
+<label class="block text-caption font-caption text-text-secondary mb-1.5" for="roleFilter">Role</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container" id="roleFilter" onchange="filterUsers()">
+<option value="All">All</option>
+<option value="Pemesan">Pemesan</option>
+<option value="Pedagang">Pedagang</option>
+<option value="Admin">Admin</option>
+</select>
+</div>
+<!-- Status Filter -->
+<div class="lg:col-span-3">
+<label class="block text-caption font-caption text-text-secondary mb-1.5" for="statusFilter">Status</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container" id="statusFilter" onchange="filterUsers()">
+<option value="All">All</option>
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Main Workspace Grid: Compact User Table + Add/Edit User Form Panel -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Compact User Table Card -->
+<section class="xl:col-span-8 bg-surface-card border border-border-slate rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.18)] overflow-hidden">
+<div class="flex items-center justify-between px-5 py-4 border-b border-border-slate">
+<h2 class="text-card-title font-card-title text-text-primary">Registered Users</h2>
+<span class="px-2.5 py-1 rounded-full bg-surface-secondary border border-border-slate text-caption font-caption text-text-secondary" id="userCountBadge">6 users</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border-slate">
+<th class="py-3 px-4 text-caption font-caption text-text-secondary whitespace-nowrap">Name</th>
+<th class="py-3 px-4 text-caption font-caption text-text-secondary whitespace-nowrap">Campus Email</th>
+<th class="py-3 px-4 text-caption font-caption text-text-secondary whitespace-nowrap">Role</th>
+<th class="py-3 px-4 text-caption font-caption text-text-secondary whitespace-nowrap">Assigned Canteen</th>
+<th class="py-3 px-4 text-caption font-caption text-text-secondary whitespace-nowrap">Status</th>
+<th class="py-3 px-4 text-caption font-caption text-text-secondary whitespace-nowrap">Last Updated</th>
+<th class="py-3 px-4 text-caption font-caption text-text-secondary text-right whitespace-nowrap">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-slate" id="userTableBody">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+</section>
+<!-- Clean Add/Edit User Form Panel -->
+<aside class="xl:col-span-4 bg-surface-card border border-border-slate rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.18)]" id="userFormPanel">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-border-slate">
+<div>
+<h2 class="text-card-title font-card-title text-text-primary" id="formTitle">Add User</h2>
+<p class="text-caption font-caption text-text-secondary mt-0.5" id="formSubtitle">Create a new campus account or assign vendor access.</p>
+</div>
+<span class="material-symbols-outlined text-[22px] text-primary">manage_accounts</span>
+</div>
+<form class="space-y-4" id="userForm" onsubmit="handleSaveUser(event)">
+<input id="editUserId" type="hidden" value=""/>
+<!-- Name -->
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="inputName">Name</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="inputName" placeholder="e.g. Siti Rahmawati" required="" type="text"/>
+</div>
+<!-- Campus Email -->
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="inputEmail">Campus Email</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="inputEmail" placeholder="e.g. siti.rahma@uim.ac.id" required="" type="email"/>
+</div>
+<!-- Role Selector -->
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="inputRole">Role</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container" id="inputRole" onchange="toggleCanteenField()">
+<option value="Pemesan">Pemesan</option>
+<option value="Pedagang">Pedagang</option>
+<option value="Admin">Admin</option>
+</select>
+</div>
+<!-- Assigned Canteen Selector -->
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="inputCanteen">Assigned Canteen</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container" id="inputCanteen">
+<option value="—">None (Not a vendor)</option>
+<option value="Kantin Teknik">Kantin Teknik</option>
+<option value="Kantin Ekonomi">Kantin Ekonomi</option>
+<option value="Kantin Pusat">Kantin Pusat</option>
+<option value="Kantin Kedokteran">Kantin Kedokteran</option>
+</select>
+</div>
+<!-- Active Toggle -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary border border-border-slate">
+<div>
+<span class="block text-label-md font-label-md text-text-primary">Active Status</span>
+<span class="block text-caption font-caption text-text-secondary">Allow user to sign in and place or manage orders</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer min-h-[44px]">
+<input checked="" class="sr-only peer" id="inputActive" type="checkbox"/>
+<div class="w-11 h-6 bg-bg-primary border border-border-slate rounded-full peer peer-checked:bg-primary-container transition-colors after:content-[''] after:absolute after:top-[14px] after:left-[3px] after:bg-text-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center gap-3 pt-2">
+<button class="flex-1 min-h-[44px] px-4 rounded-lg bg-primary-container text-text-primary text-label-lg font-label-lg hover:bg-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-surface-card transition-colors duration-150" type="submit">
+                Save
+              </button>
+<button class="flex-1 min-h-[44px] px-4 rounded-lg bg-surface-secondary border border-border-slate text-text-primary text-label-lg font-label-lg hover:bg-surface-bright focus:outline-none focus:ring-2 focus:ring-primary-container transition-colors duration-150" onclick="resetForm()" type="button">
+                Cancel
+              </button>
+</div>
+</form>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    const users = [
+      { id: 1, name: "Ahmad Fauzi", email: "ahmad.fauzi@uim.ac.id", role: "Pemesan", canteen: "—", status: "Active", updated: "12 Oct 2026" },
+      { id: 2, name: "Ibu Sari Dewi", email: "sari.dewi@uim.ac.id", role: "Pedagang", canteen: "Kantin Teknik", status: "Active", updated: "11 Oct 2026" },
+      { id: 3, name: "Budi Santoso", email: "budi.santoso@uim.ac.id", role: "Admin", canteen: "—", status: "Active", updated: "10 Oct 2026" },
+      { id: 4, name: "Pak Hendra", email: "hendra.kantin@uim.ac.id", role: "Pedagang", canteen: "Kantin Ekonomi", status: "Pending", updated: "09 Oct 2026" },
+      { id: 5, name: "Nadia Putri", email: "nadia.putri@uim.ac.id", role: "Pemesan", canteen: "—", status: "Inactive", updated: "05 Oct 2026" },
+      { id: 6, name: "Warung Mbak Yanti", email: "yanti.warung@uim.ac.id", role: "Pedagang", canteen: "Kantin Pusat", status: "Active", updated: "04 Oct 2026" }
+    ];
+
+    function getStatusBadge(status) {
+      if (status === "Active") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text text-caption font-caption font-semibold">Active</span>`;
+      }
+      if (status === "Pending") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-badge-pending-bg text-badge-pending-text text-caption font-caption font-semibold">Pending</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-badge-unavailable-bg text-badge-unavailable-text text-caption font-caption font-semibold">Inactive</span>`;
+    }
+
+    function getRoleBadge(role) {
+      if (role === "Admin") {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-badge-ready-bg text-badge-ready-text text-caption font-caption font-semibold">Admin</span>`;
+      }
+      if (role === "Pedagang") {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-badge-processing-bg text-badge-processing-text text-caption font-caption font-semibold">Pedagang</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-secondary border border-border-slate text-text-secondary text-caption font-caption font-semibold">Pemesan</span>`;
+    }
+
+    function renderTable(filteredUsers) {
+      const tbody = document.getElementById("userTableBody");
+      const countBadge = document.getElementById("userCountBadge");
+      countBadge.textContent = `${filteredUsers.length} user${filteredUsers.length === 1 ? "" : "s"}`;
+
+      if (filteredUsers.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-label-md font-label-md text-text-secondary">
+              No users match the selected filters.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filteredUsers.map(u => `
+        <tr class="hover:bg-surface-secondary/50 transition-colors duration-150">
+          <td class="py-3 px-4 text-label-md font-label-md text-text-primary whitespace-nowrap">${u.name}</td>
+          <td class="py-3 px-4 text-label-md font-label-md text-text-secondary whitespace-nowrap">${u.email}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${getRoleBadge(u.role)}</td>
+          <td class="py-3 px-4 text-label-md font-label-md text-text-secondary whitespace-nowrap">${u.canteen}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${getStatusBadge(u.status)}</td>
+          <td class="py-3 px-4 text-caption font-caption text-text-secondary whitespace-nowrap">${u.updated}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-2">
+              <button type="button" onclick="editUser(${u.id})" class="px-3 min-h-[36px] rounded-lg bg-surface-secondary border border-border-slate text-caption font-caption text-text-primary hover:bg-surface-bright transition-colors duration-150">
+                Edit
+              </button>
+              <button type="button" onclick="deactivateUser(${u.id})" class="px-3 min-h-[36px] rounded-lg bg-danger-red text-text-primary text-caption font-caption hover:opacity-90 transition-opacity duration-150 ${u.status === 'Inactive' ? 'opacity-50 cursor-not-allowed' : ''}" ${u.status === 'Inactive' ? 'disabled' : ''}>
+                Deactivate
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function filterUsers() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const role = document.getElementById("roleFilter").value;
+      const status = document.getElementById("statusFilter").value;
+
+      const filtered = users.filter(u => {
+        const matchesQuery = u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query);
+        const matchesRole = role === "All" || u.role === role;
+        const matchesStatus = status === "All" || u.status === status;
+        return matchesQuery && matchesRole && matchesStatus;
+      });
+
+      renderTable(filtered);
+    }
+
+    function editUser(id) {
+      const user = users.find(u => u.id === id);
+      if (!user) return;
+      document.getElementById("editUserId").value = user.id;
+      document.getElementById("formTitle").textContent = "Edit User";
+      document.getElementById("formSubtitle").textContent = `Updating account details for ${user.name}.`;
+      document.getElementById("inputName").value = user.name;
+      document.getElementById("inputEmail").value = user.email;
+      document.getElementById("inputRole").value = user.role;
+      document.getElementById("inputCanteen").value = user.canteen;
+      document.getElementById("inputActive").checked = user.status === "Active";
+      document.getElementById("userFormPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function openAddUserForm() {
+      resetForm();
+      document.getElementById("inputName").focus();
+      document.getElementById("userFormPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetForm() {
+      document.getElementById("editUserId").value = "";
+      document.getElementById("formTitle").textContent = "Add User";
+      document.getElementById("formSubtitle").textContent = "Create a new campus account or assign vendor access.";
+      document.getElementById("userForm").reset();
+      document.getElementById("inputActive").checked = true;
+    }
+
+    function handleSaveUser(event) {
+      event.preventDefault();
+      const id = document.getElementById("editUserId").value;
+      const name = document.getElementById("inputName").value.trim();
+      const email = document.getElementById("inputEmail").value.trim();
+      const role = document.getElementById("inputRole").value;
+      const canteen = role === "Pedagang" ? document.getElementById("inputCanteen").value : "—";
+      const status = document.getElementById("inputActive").checked ? "Active" : "Inactive";
+      const today = "12 Oct 2026";
+
+      if (id) {
+        const idx = users.findIndex(u => u.id === Number(id));
+        if (idx !== -1) {
+          users[idx] = { ...users[idx], name, email, role, canteen, status, updated: today };
+        }
+      } else {
+        const newId = users.length ? Math.max(...users.map(u => u.id)) + 1 : 1;
+        users.unshift({ id: newId, name, email, role, canteen, status, updated: today });
+      }
+
+      filterUsers();
+      resetForm();
+    }
+
+    function deactivateUser(id) {
+      const idx = users.findIndex(u => u.id === id);
+      if (idx !== -1) {
+        users[idx].status = "Inactive";
+        users[idx].updated = "12 Oct 2026";
+        filterUsers();
+      }
+    }
+
+    function toggleCanteenField() {
+      const role = document.getElementById("inputRole").value;
+      const canteenSelect = document.getElementById("inputCanteen");
+      if (role !== "Pedagang") {
+        canteenSelect.value = "—";
+      }
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById("sideNavBar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      sidebar.classList.toggle("-translate-x-full");
+      backdrop.classList.toggle("hidden");
+    }
+
+    filterUsers();
+  </script>
+</body></html>

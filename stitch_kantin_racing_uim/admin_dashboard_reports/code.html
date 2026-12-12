@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kantin racing UIM — Admin Dashboard &amp; Reports</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "badge-ready-text": "#6B21A8",
+            "surface-bright": "#283956",
+            "on-tertiary": "#472a00",
+            "badge-danger-text": "#991B1B",
+            "on-tertiary-container": "#ffeedd",
+            "inverse-on-surface": "#1f314d",
+            "on-surface-variant": "#c3c6d7",
+            "bg-sidebar": "#0B2345",
+            "outline-variant": "#434655",
+            "on-background": "#d6e3ff",
+            "danger-red": "#DC2626",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#00174b",
+            "surface-container": "#0c203b",
+            "surface-container-low": "#081c37",
+            "surface-secondary": "#163861",
+            "badge-success-text": "#166534",
+            "secondary-container": "#00b954",
+            "border-slate": "#29476B",
+            "tertiary-fixed": "#ffddb8",
+            "inverse-primary": "#0053db",
+            "primary": "#b4c5ff",
+            "surface-container-highest": "#243551",
+            "badge-pending-text": "#854D0E",
+            "surface-tint": "#b4c5ff",
+            "badge-unavailable-text": "#334155",
+            "surface-card": "#102D54",
+            "secondary-fixed": "#6bff8f",
+            "on-secondary-container": "#004119",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary-container": "#eeefff",
+            "on-secondary": "#003915",
+            "on-tertiary-fixed-variant": "#653e00",
+            "inverse-surface": "#d6e3ff",
+            "badge-processing-text": "#1D4ED8",
+            "primary-container": "#2563eb",
+            "on-secondary-fixed-variant": "#005321",
+            "surface-variant": "#243551",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#00132e",
+            "text-secondary": "#C2D0E2",
+            "bg-primary": "#071B36",
+            "badge-success-bg": "#DCFCE7",
+            "badge-ready-bg": "#F3E8FF",
+            "surface-container-lowest": "#000e25",
+            "on-error": "#690005",
+            "error-container": "#93000a",
+            "on-surface": "#d6e3ff",
+            "primary-fixed": "#dbe1ff",
+            "surface": "#00132e",
+            "outline": "#8d90a0",
+            "tertiary": "#ffb95f",
+            "secondary-fixed-dim": "#4ae176",
+            "tertiary-fixed-dim": "#ffb95f",
+            "badge-processing-bg": "#DBEAFE",
+            "background": "#00132e",
+            "on-secondary-fixed": "#002109",
+            "error": "#ffb4ab",
+            "on-primary": "#002a78",
+            "badge-pending-bg": "#FEF9C3",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-container": "#996100",
+            "secondary": "#4ae176",
+            "badge-unavailable-bg": "#E2E8F0",
+            "badge-danger-bg": "#FEE2E2",
+            "surface-container-high": "#182a46",
+            "text-primary": "#F8FAFC"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "page-title": ["\"Inter, Roboto, sans-serif\""],
+            "card-title": ["\"Inter, Roboto, sans-serif\""],
+            "page-title-mobile": ["\"Inter, Roboto, sans-serif\""],
+            "section-title": ["\"Inter, Roboto, sans-serif\""],
+            "body-lg": ["\"Inter, Roboto, sans-serif\""],
+            "label-md": ["\"Inter, Roboto, sans-serif\""],
+            "label-lg": ["\"Inter, Roboto, sans-serif\""],
+            "body-md": ["\"Inter, Roboto, sans-serif\""],
+            "caption": ["\"Inter, Roboto, sans-serif\""],
+            "section-subtitle": ["\"Inter, Roboto, sans-serif\""]
+          },
+          "fontSize": {
+            "page-title": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "card-title": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "page-title-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "section-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "section-subtitle": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-bg-primary text-text-primary antialiased selection:bg-primary-container selection:text-text-primary">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 z-30 hidden lg:hidden" id="mobile-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar (220px Fixed Left) -->
+<aside class="fixed left-0 top-0 h-screen w-[220px] flex flex-col justify-between p-4 z-40 bg-bg-sidebar border-r border-border-slate -translate-x-full lg:translate-x-0 transition-transform duration-150" id="sidebar">
+<div class="space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-text-primary" data-icon="restaurant">restaurant</span>
+</div>
+<div class="min-w-0">
+<h1 class="font-card-title text-card-title text-text-primary truncate">Kantin racing UIM</h1>
+<p class="font-caption text-caption text-text-secondary truncate">Operations Portal</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Sidebar Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] bg-primary-container text-text-primary rounded-lg font-label-md text-label-md transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-text-secondary rounded-lg font-label-md text-label-md hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150" href="#reports-section">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span>Order Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-text-secondary rounded-lg font-label-md text-label-md hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="restaurant_menu">restaurant_menu</span>
+<span>Menu Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-text-secondary rounded-lg font-label-md text-label-md hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150" href="#charts-section">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-text-secondary rounded-lg font-label-md text-label-md hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>Users &amp; Roles</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-text-secondary rounded-lg font-label-md text-label-md hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4 border-t border-border-slate space-y-3">
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-text-secondary rounded-lg font-label-md text-label-md hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span>Help &amp; Support</span>
+</a>
+<div class="flex items-center gap-3 px-2 py-2 rounded-lg bg-surface-card border border-border-slate">
+<img alt="Operator profile avatar" class="w-8 h-8 rounded-full object-cover border border-border-slate shrink-0" data-alt="Portrait of an Indonesian campus canteen operations administrator wearing a neat navy polo shirt in a modern, softly lit office environment with deep navy blue tones and clean corporate minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS_2pgz65pJvaAgeBY627DdWUR3G850JER8DzlJJ8TQyoqu4jlus6zQ_MtLVqSOxlmKuBsMSo2402xkMgRL45c2EL4oiJAiRtOuxNW8FW1SW3eTYVCcufZXkg4vVgEWSDfkKxqpqJ5UMsXqRn-pylB0RDFuqtTqsOKg1PRvH9BlhmzjEIfD2O9Wa39F5Uh-P49sw80s4EYdDUoSJPPH0q0YHcSoLRxQWymG1X1vGg"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">Admin UIM</p>
+<p class="font-caption text-caption text-text-secondary truncate">Super Operator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Wrapper -->
+<div class="lg:pl-[220px] min-h-screen flex flex-col">
+<!-- TopNavBar (64px) -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full h-16 px-4 md:px-6 bg-bg-primary border-b border-border-slate">
+<div class="flex items-center gap-3">
+<button aria-label="Toggle Navigation" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface-secondary border border-border-slate text-text-primary hover:bg-surface-bright focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="hidden sm:flex items-center gap-2">
+<span class="font-section-subtitle text-section-subtitle text-text-primary">Admin Dashboard</span>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-processing-bg text-badge-processing-text">Live</span>
+</div>
+</div>
+<!-- Right Controls: Search, Notifications, Profile -->
+<div class="flex items-center gap-3">
+<div class="relative hidden md:block w-64 lg:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]" data-icon="search">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-secondary border border-border-slate text-text-primary placeholder:text-text-secondary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="global-search" placeholder="Search order code, menu, canteen..." type="text"/>
+</div>
+<button aria-label="Notifications" class="relative inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary hover:bg-surface-bright transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-danger-red"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-border-slate">
+<img alt="User profile avatar" class="w-9 h-9 rounded-full object-cover border border-border-slate" data-alt="Headshot of a friendly campus canteen administrator in a dark navy uniform, illuminated by soft cool studio lighting against a deep navy background, matching a modern corporate dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIby779i7b6a6i81vuHyI5FGVYOhKsa8KoTNfiC2GSqq4a8CS8xTK96D2ujvjc4IsqwP-Puth7tC9gveu5Xecw6puCOLsrZdxyi0ihDW7P2_mEIBqflgUAL8cB0TdkekGXSd_oJzsnkYYuRO61ipw3g6KCvw0p5iD-ezoN9scRyLYtEEBFsjTlP1xgmPsYjHOyXWMqzzy9Xl0fgZH34FS9Pnn1VA2zq1YeErkVz0s"/>
+<div class="hidden sm:block text-left">
+<p class="font-label-md text-label-md text-text-primary leading-tight">Raka Pratama</p>
+<p class="font-caption text-caption text-text-secondary leading-tight">Canteen Admin</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 md:p-6 space-y-6 max-w-[1600px] w-full mx-auto">
+<!-- Top Announcement Strip -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-card border border-border-slate rounded-xl px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
+<div class="flex items-center gap-3 min-w-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-text-primary font-caption text-caption shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="campaign">campaign</span>
+<span>Latest News</span>
+</span>
+<p class="font-label-md text-label-md text-text-primary truncate" id="announcement-text">
+            Peak Hour Protocol (11:30–13:30) active across all 6 campus canteens.
+          </p>
+</div>
+<div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text">QRIS v2.4 Live</span>
+<button aria-label="Previous announcement" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary transition-colors" onclick="cycleAnnouncement(-1)" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button aria-label="Next announcement" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-surface-secondary border border-border-slate text-text-secondary hover:text-text-primary transition-colors" onclick="cycleAnnouncement(1)" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Welcome Panel & System Status Bento Row -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Welcome Banner -->
+<div class="lg:col-span-8 bg-surface-card border border-border-slate rounded-xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col justify-between gap-4">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="space-y-1.5">
+<h2 class="font-page-title-mobile md:font-page-title text-page-title-mobile md:text-page-title text-text-primary">Kantin racing UIM</h2>
+<p class="font-body-lg text-body-lg text-text-secondary">Campus Canteen Operations &amp; Sales Intelligence</p>
+<p class="font-caption text-caption text-primary pt-1">Fast Queue  |  Zero Order Errors  |  Real-Time Settlement</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-secondary border border-border-slate rounded-lg p-1 self-start">
+<button class="date-range-btn px-3 py-1.5 rounded-md font-caption text-caption bg-primary-container text-text-primary transition-colors" data-range="today" type="button">Today</button>
+<button class="date-range-btn px-3 py-1.5 rounded-md font-caption text-caption text-text-secondary hover:text-text-primary transition-colors" data-range="7d" type="button">7 Days</button>
+<button class="date-range-btn px-3 py-1.5 rounded-md font-caption text-caption text-text-secondary hover:text-text-primary transition-colors" data-range="30d" type="button">30 Days</button>
+</div>
+</div>
+</div>
+<!-- Date & Canteen Status Card -->
+<div class="lg:col-span-4 bg-surface-card border border-border-slate rounded-xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="calendar_today">calendar_today</span>
+<span>Wed, 08 Oct 2026</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text">6/6 Canteens Online</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Good Morning,</p>
+<p class="font-section-subtitle text-section-subtitle text-text-primary">Raka Pratama</p>
+<p class="font-caption text-caption text-text-secondary mt-1">UIM Central Campus • Shift 1 (07:00–15:00)</p>
+</div>
+</div>
+</section>
+<!-- 4 KPI Cards -->
+<section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1: Orders Today -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary">Orders Today</span>
+<div class="w-10 h-10 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_bag">shopping_bag</span>
+</div>
+</div>
+<div>
+<p class="font-page-title text-page-title text-text-primary" id="kpi-orders">1,248</p>
+<p class="font-caption text-caption text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>+12.4% vs. yesterday</span>
+</p>
+</div>
+</div>
+<!-- KPI 2: Active Orders -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary">Active Orders</span>
+<div class="w-10 h-10 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]" data-icon="skillet">skillet</span>
+</div>
+</div>
+<div>
+<p class="font-page-title text-page-title text-text-primary" id="kpi-active">42</p>
+<p class="font-caption text-caption text-text-secondary mt-1">18 Processing • 24 Ready for Pickup</p>
+</div>
+</div>
+<!-- KPI 3: Recorded Sales (Rp) -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary">Recorded Sales (Rp)</span>
+<div class="w-10 h-10 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+</div>
+</div>
+<div>
+<p class="font-section-title text-section-title text-text-primary" id="kpi-sales">Rp 18.450.000</p>
+<p class="font-caption text-caption text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>+8.4% vs. last week</span>
+</p>
+</div>
+</div>
+<!-- KPI 4: Best-Selling Menu -->
+<div class="bg-surface-card border border-border-slate rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary">Best-Selling Menu</span>
+<div class="w-10 h-10 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</div>
+</div>
+<div>
+<p class="font-card-title text-card-title text-text-primary truncate">Nasi Goreng Spesial</p>
+<p class="font-caption text-caption text-text-secondary mt-1">312 portions sold • Kantin Pusat</p>
+</div>
+</div>
+</section>
+<!-- Charts Row -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4" id="charts-section">
+<!-- Sales Trend by Day -->
+<div class="lg:col-span-7 bg-surface-card border border-border-slate rounded-xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col justify-between gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h3 class="font-card-title text-card-title text-text-primary">Sales Trend by Day</h3>
+<p class="font-caption text-caption text-text-secondary">Daily gross revenue (Rp Millions) across all canteens</p>
+</div>
+<span class="px-3 py-1 rounded-full font-caption text-caption bg-surface-secondary border border-border-slate text-text-primary self-start sm:self-auto">Peak: Fri (Rp 22.4M)</span>
+</div>
+<!-- Bar Chart with Y-Axis & Tooltips -->
+<div class="relative pt-4">
+<div class="grid grid-cols-7 gap-2 sm:gap-4 items-end h-52 border-b border-l border-border-slate pl-3 pb-2">
+<!-- Mon -->
+<div class="group relative flex flex-col items-center justify-end h-full">
+<div class="hidden group-hover:block absolute -top-7 px-2 py-0.5 rounded bg-surface-container-highest border border-border-slate font-caption text-caption text-text-primary whitespace-nowrap z-10">Rp 14.2M</div>
+<div class="w-full max-w-[36px] bg-primary-container hover:bg-primary rounded-t-md transition-colors duration-150" style="height: 58%;"></div>
+</div>
+<!-- Tue -->
+<div class="group relative flex flex-col items-center justify-end h-full">
+<div class="hidden group-hover:block absolute -top-7 px-2 py-0.5 rounded bg-surface-container-highest border border-border-slate font-caption text-caption text-text-primary whitespace-nowrap z-10">Rp 16.8M</div>
+<div class="w-full max-w-[36px] bg-primary-container hover:bg-primary rounded-t-md transition-colors duration-150" style="height: 68%;"></div>
+</div>
+<!-- Wed -->
+<div class="group relative flex flex-col items-center justify-end h-full">
+<div class="hidden group-hover:block absolute -top-7 px-2 py-0.5 rounded bg-surface-container-highest border border-border-slate font-caption text-caption text-text-primary whitespace-nowrap z-10">Rp 18.4M</div>
+<div class="w-full max-w-[36px] bg-secondary hover:bg-secondary-fixed rounded-t-md transition-colors duration-150" style="height: 76%;"></div>
+</div>
+<!-- Thu -->
+<div class="group relative flex flex-col items-center justify-end h-full">
+<div class="hidden group-hover:block absolute -top-7 px-2 py-0.5 rounded bg-surface-container-highest border border-border-slate font-caption text-caption text-text-primary whitespace-nowrap z-10">Rp 17.1M</div>
+<div class="w-full max-w-[36px] bg-primary-container hover:bg-primary rounded-t-md transition-colors duration-150" style="height: 70%;"></div>
+</div>
+<!-- Fri -->
+<div class="group relative flex flex-col items-center justify-end h-full">
+<div class="hidden group-hover:block absolute -top-7 px-2 py-0.5 rounded bg-surface-container-highest border border-border-slate font-caption text-caption text-text-primary whitespace-nowrap z-10">Rp 22.4M</div>
+<div class="w-full max-w-[36px] bg-primary-container hover:bg-primary rounded-t-md transition-colors duration-150" style="height: 92%;"></div>
+</div>
+<!-- Sat -->
+<div class="group relative flex flex-col items-center justify-end h-full">
+<div class="hidden group-hover:block absolute -top-7 px-2 py-0.5 rounded bg-surface-container-highest border border-border-slate font-caption text-caption text-text-primary whitespace-nowrap z-10">Rp 11.5M</div>
+<div class="w-full max-w-[36px] bg-primary-container hover:bg-primary rounded-t-md transition-colors duration-150" style="height: 46%;"></div>
+</div>
+<!-- Sun -->
+<div class="group relative flex flex-col items-center justify-end h-full">
+<div class="hidden group-hover:block absolute -top-7 px-2 py-0.5 rounded bg-surface-container-highest border border-border-slate font-caption text-caption text-text-primary whitespace-nowrap z-10">Rp 6.8M</div>
+<div class="w-full max-w-[36px] bg-surface-bright hover:bg-primary rounded-t-md transition-colors duration-150" style="height: 28%;"></div>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 sm:gap-4 pl-3 pt-2 text-center font-caption text-caption text-text-secondary">
+<span>Mon</span>
+<span>Tue</span>
+<span class="text-secondary font-semibold">Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+<p class="font-caption text-caption text-text-secondary">
+            Summary: Weekday lunch rush (11:30–13:30) accounts for 64% of total daily transaction volume.
+          </p>
+</div>
+<!-- Order-Status Distribution -->
+<div class="lg:col-span-5 bg-surface-card border border-border-slate rounded-xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-card-title text-card-title text-text-primary">Order-Status Distribution</h3>
+<p class="font-caption text-caption text-text-secondary">Real-time breakdown of 1,248 orders</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-6 my-auto">
+<!-- SVG Donut -->
+<div class="relative w-40 h-40 shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="15.915" stroke="#163861" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="15.915" stroke="#4ae176" stroke-dasharray="78 22" stroke-dashoffset="0" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="15.915" stroke="#2563eb" stroke-dasharray="12 88" stroke-dashoffset="-78" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="15.915" stroke="#ffb95f" stroke-dasharray="6 94" stroke-dashoffset="-90" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="15.915" stroke="#DC2626" stroke-dasharray="4 96" stroke-dashoffset="-96" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-section-subtitle text-section-subtitle text-text-primary">1,248</span>
+<span class="font-caption text-caption text-text-secondary">Total</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="w-full space-y-2.5">
+<div class="flex items-center justify-between font-caption text-caption">
+<span class="flex items-center gap-2 text-text-primary"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>Completed</span>
+<span class="text-text-secondary">974 (78%)</span>
+</div>
+<div class="flex items-center justify-between font-caption text-caption">
+<span class="flex items-center gap-2 text-text-primary"><span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>Processing</span>
+<span class="text-text-secondary">150 (12%)</span>
+</div>
+<div class="flex items-center justify-between font-caption text-caption">
+<span class="flex items-center gap-2 text-text-primary"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>Pending</span>
+<span class="text-text-secondary">75 (6%)</span>
+</div>
+<div class="flex items-center justify-between font-caption text-caption">
+<span class="flex items-center gap-2 text-text-primary"><span class="w-2.5 h-2.5 rounded-full bg-danger-red"></span>Cancelled</span>
+<span class="text-text-secondary">49 (4%)</span>
+</div>
+</div>
+</div>
+<p class="font-caption text-caption text-text-secondary">
+            96% fulfillment rate with average preparation time of 6m 40s.
+          </p>
+</div>
+</section>
+<!-- Lower Panels: Recent Order Activity, Top-Selling Menu, Quick Actions -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Recent Order Activity -->
+<div class="lg:col-span-4 bg-surface-card border border-border-slate rounded-xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-card-title text-card-title text-text-primary">Recent Order Activity</h3>
+<a class="font-caption text-caption text-primary hover:underline" href="#reports-section">View All</a>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">#UIM-8842 • Kantin Pusat</p>
+<p class="font-caption text-caption text-text-secondary">2x Nasi Goreng Spesial • 10:24</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-ready-bg text-badge-ready-text shrink-0">Ready</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">#UIM-8841 • Kantin Teknik</p>
+<p class="font-caption text-caption text-text-secondary">1x Ayam Geprek + Es Teh • 10:21</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-processing-bg text-badge-processing-text shrink-0">Processing</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">#UIM-8840 • Kantin Ekonomi</p>
+<p class="font-caption text-caption text-text-secondary">3x Soto Ayam Lamongan • 10:18</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text shrink-0">Completed</span>
+</div>
+</div>
+</div>
+<!-- Top-Selling Menu -->
+<div class="lg:col-span-4 bg-surface-card border border-border-slate rounded-xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-card-title text-card-title text-text-primary">Top-Selling Menu</h3>
+<span class="font-caption text-caption text-text-secondary">Today</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="flex items-center gap-3 min-w-0">
+<img alt="Nasi Goreng Spesial" class="w-11 h-11 rounded-lg object-cover border border-border-slate shrink-0" data-alt="A freshly plated Indonesian Nasi Goreng Spesial with a sunny-side-up egg, crispy shallots, and cucumber slices on a clean ceramic plate, lit by warm studio lighting against a dark navy-tinted modern canteen backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7YJOK0-uOy8SbsHAKx7Qf7RoJPoEYipTnSY5OAmTLWUv05HQfOfK5vnKAkNTY44qVQfTdfdZbBCsKZWfcz9YSZOgWaObAr7Y-xP1rRjcLgewOK912JTINeyOS99sO-abY4jvC6n3eJWmbPVmoxa5-kH_F2a5Ymz_8LnkkICUkhDob_0rX4kBEX10ij_BqZBoB_y_fn_1AMFypHYn43KCNHqw1eVrQZO5SJzzLVmw"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">Nasi Goreng Spesial</p>
+<p class="font-caption text-caption text-text-secondary">312 portions</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-secondary shrink-0">Rp 4.68M</span>
+</div>
+<div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="flex items-center gap-3 min-w-0">
+<img alt="Ayam Geprek Sambal" class="w-11 h-11 rounded-lg object-cover border border-border-slate shrink-0" data-alt="Crispy Indonesian Ayam Geprek topped with vibrant red chili sambal and steamed white rice on a minimalist dark plate, photographed with crisp directional lighting in a modern campus canteen setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_m3ZrGAJ_6mLDz2Kd6KMmzbwuoHlBqbJDtoON0HPTNEjf0N_-VniltwsmnefDRewwfphhiIZUkTjvWuQCzhK2Qqk75pmjgVn2iubX1TJiSPYSHtxYA021gwq9AA3MtIwhW7VOGXJALEk5D4w4k60TXmcep0DTVnt4erCUV1k9xwJcRMsjTH5TiytJ0IUHFXuvByUOYJ5S-ujstdTyl_vxVpbRCwCg5qecceOEDL8"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">Ayam Geprek Sambal</p>
+<p class="font-caption text-caption text-text-secondary">248 portions</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-secondary shrink-0">Rp 3.96M</span>
+</div>
+<div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-secondary border border-border-slate">
+<div class="flex items-center gap-3 min-w-0">
+<img alt="Soto Ayam Lamongan" class="w-11 h-11 rounded-lg object-cover border border-border-slate shrink-0" data-alt="A steaming bowl of golden Indonesian Soto Ayam with shredded chicken, glass noodles, boiled egg, and lime wedge, styled in a modern dark navy-toned food photography aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdZqaEsR8-jPxkB3RSPw3uRpRBkmDGxmYGNU0HPFxEKugE_jH4e9hx7pX3uPYDCBt96Sgq4cZ_INv11EYoRNSF0IZ5vTllVuKrkoITGvX1Of5gtoN95AjvYi_tRSyjOIGRBsQV31rcOCkNfuoH2gITMZSMeQXDk-vFmXLZMwCWnVH_KkpAY50Z7LbkF-7DdNjSKj8__UpGj06UonOe4N4dTep1GCYOPcnd3ZBN6Jo"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">Soto Ayam Lamongan</p>
+<p class="font-caption text-caption text-text-secondary">194 portions</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-secondary shrink-0">Rp 2.91M</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="lg:col-span-4 bg-surface-card border border-border-slate rounded-xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.18)] flex flex-col gap-4">
+<h3 class="font-card-title text-card-title text-text-primary">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-3 flex-1">
+<button class="flex flex-col items-center justify-center gap-2 p-3 min-h-[76px] rounded-lg bg-surface-secondary border border-border-slate text-text-primary hover:bg-surface-bright transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-primary" data-icon="add_shopping_cart">add_shopping_cart</span>
+<span class="font-caption text-caption text-center">New Order</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 min-h-[76px] rounded-lg bg-surface-secondary border border-border-slate text-text-primary hover:bg-surface-bright transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-secondary" data-icon="verified">verified</span>
+<span class="font-caption text-caption text-center">Verify Payment</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 min-h-[76px] rounded-lg bg-surface-secondary border border-border-slate text-text-primary hover:bg-surface-bright transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-tertiary" data-icon="inventory_2">inventory_2</span>
+<span class="font-caption text-caption text-center">Menu Stock</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 min-h-[76px] rounded-lg bg-surface-secondary border border-border-slate text-text-primary hover:bg-surface-bright transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-primary" data-icon="storefront">storefront</span>
+<span class="font-caption text-caption text-center">Canteens</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Reports Table Section -->
+<section class="bg-surface-card border border-border-slate rounded-xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.18)] space-y-5" id="reports-section">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h3 class="font-section-subtitle text-section-subtitle text-text-primary">Order &amp; Sales Reports</h3>
+<p class="font-caption text-caption text-text-secondary">Filter, audit, and export campus canteen transactions</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-lg bg-surface-secondary border border-border-slate text-text-primary font-label-md text-label-md hover:bg-surface-bright transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="table_view">table_view</span>
+<span>Export Excel</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-lg bg-primary-container text-text-primary font-label-md text-label-md hover:bg-primary-container/90 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span>Export PDF</span>
+</button>
+</div>
+</div>
+<!-- Filters Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+<div>
+<label class="block font-caption text-caption text-text-secondary mb-1" for="filter-code">Order Code</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-text-primary placeholder:text-text-secondary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-code" placeholder="e.g. UIM-8842" type="text"/>
+</div>
+<div>
+<label class="block font-caption text-caption text-text-secondary mb-1" for="filter-canteen">Canteen</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-text-primary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-canteen">
+<option value="all">All Canteens</option>
+<option value="Kantin Pusat">Kantin Pusat</option>
+<option value="Kantin Teknik">Kantin Teknik</option>
+<option value="Kantin Ekonomi">Kantin Ekonomi</option>
+</select>
+</div>
+<div>
+<label class="block font-caption text-caption text-text-secondary mb-1" for="filter-status">Order Status</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-text-primary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-status">
+<option value="all">All Statuses</option>
+<option value="Completed">Completed</option>
+<option value="Ready">Ready</option>
+<option value="Processing">Processing</option>
+<option value="Pending">Pending</option>
+<option value="Cancelled">Cancelled</option>
+</select>
+</div>
+<div>
+<label class="block font-caption text-caption text-text-secondary mb-1" for="filter-payment">Payment Status</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-text-primary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-payment">
+<option value="all">All Payments</option>
+<option value="Paid">Paid</option>
+<option value="Unpaid">Unpaid</option>
+</select>
+</div>
+<div>
+<label class="block font-caption text-caption text-text-secondary mb-1" for="filter-date">Date Range</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-text-primary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-date" type="date" value="2026-10-08"/>
+</div>
+</div>
+<!-- Desktop Table -->
+<div class="hidden md:block overflow-x-auto rounded-lg border border-border-slate">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border-slate font-caption text-caption text-text-secondary">
+<th class="py-3 px-4">Order Code</th>
+<th class="py-3 px-4">Customer</th>
+<th class="py-3 px-4">Canteen</th>
+<th class="py-3 px-4">Total (Rp)</th>
+<th class="py-3 px-4">Payment</th>
+<th class="py-3 px-4">Order Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-slate font-label-md text-label-md" id="reports-tbody">
+<tr class="hover:bg-surface-secondary/60 transition-colors" data-canteen="Kantin Pusat" data-code="UIM-8842" data-payment="Paid" data-status="Ready">
+<td class="py-3.5 px-4 font-semibold text-primary">#UIM-8842</td>
+<td class="py-3.5 px-4 text-text-primary">Andi Saputra</td>
+<td class="py-3.5 px-4 text-text-secondary">Kantin Pusat</td>
+<td class="py-3.5 px-4 text-text-primary">Rp 34.000</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text">Paid</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-ready-bg text-badge-ready-text">Ready</span></td>
+</tr>
+<tr class="hover:bg-surface-secondary/60 transition-colors" data-canteen="Kantin Teknik" data-code="UIM-8841" data-payment="Paid" data-status="Processing">
+<td class="py-3.5 px-4 font-semibold text-primary">#UIM-8841</td>
+<td class="py-3.5 px-4 text-text-primary">Siti Rahma</td>
+<td class="py-3.5 px-4 text-text-secondary">Kantin Teknik</td>
+<td class="py-3.5 px-4 text-text-primary">Rp 22.000</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text">Paid</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-processing-bg text-badge-processing-text">Processing</span></td>
+</tr>
+<tr class="hover:bg-surface-secondary/60 transition-colors" data-canteen="Kantin Ekonomi" data-code="UIM-8840" data-payment="Paid" data-status="Completed">
+<td class="py-3.5 px-4 font-semibold text-primary">#UIM-8840</td>
+<td class="py-3.5 px-4 text-text-primary">Budi Santoso</td>
+<td class="py-3.5 px-4 text-text-secondary">Kantin Ekonomi</td>
+<td class="py-3.5 px-4 text-text-primary">Rp 45.000</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text">Paid</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text">Completed</span></td>
+</tr>
+<tr class="hover:bg-surface-secondary/60 transition-colors" data-canteen="Kantin Pusat" data-code="UIM-8839" data-payment="Unpaid" data-status="Pending">
+<td class="py-3.5 px-4 font-semibold text-primary">#UIM-8839</td>
+<td class="py-3.5 px-4 text-text-primary">Dewi Lestari</td>
+<td class="py-3.5 px-4 text-text-secondary">Kantin Pusat</td>
+<td class="py-3.5 px-4 text-text-primary">Rp 18.000</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-pending-bg text-badge-pending-text">Unpaid</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-pending-bg text-badge-pending-text">Pending</span></td>
+</tr>
+<tr class="hover:bg-surface-secondary/60 transition-colors" data-canteen="Kantin Teknik" data-code="UIM-8838" data-payment="Unpaid" data-status="Cancelled">
+<td class="py-3.5 px-4 font-semibold text-primary">#UIM-8838</td>
+<td class="py-3.5 px-4 text-text-primary">Fajar Nugroho</td>
+<td class="py-3.5 px-4 text-text-secondary">Kantin Teknik</td>
+<td class="py-3.5 px-4 text-text-primary">Rp 25.000</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-pending-bg text-badge-pending-text">Unpaid</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-danger-bg text-badge-danger-text">Cancelled</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Reflow Cards -->
+<div class="md:hidden space-y-3">
+<div class="p-4 rounded-lg bg-surface-secondary border border-border-slate space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-primary">#UIM-8842</span>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-ready-bg text-badge-ready-text">Ready</span>
+</div>
+<p class="font-label-md text-label-md text-text-primary">Andi Saputra • Kantin Pusat</p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-md text-label-md text-text-primary">Rp 34.000</span>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text">Paid</span>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-secondary border border-border-slate space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-primary">#UIM-8841</span>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-processing-bg text-badge-processing-text">Processing</span>
+</div>
+<p class="font-label-md text-label-md text-text-primary">Siti Rahma • Kantin Teknik</p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-md text-label-md text-text-primary">Rp 22.000</span>
+<span class="px-2.5 py-0.5 rounded-full font-caption text-caption bg-badge-success-bg text-badge-success-text">Paid</span>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+<p class="font-caption text-caption text-text-secondary">Showing 1–5 of 128 orders</p>
+<div class="flex items-center gap-1.5">
+<button class="px-3 h-9 rounded-lg bg-surface-secondary border border-border-slate font-caption text-caption text-text-secondary hover:text-text-primary" type="button">Prev</button>
+<button class="w-9 h-9 rounded-lg bg-primary-container font-caption text-caption text-text-primary" type="button">1</button>
+<button class="w-9 h-9 rounded-lg bg-surface-secondary border border-border-slate font-caption text-caption text-text-secondary hover:text-text-primary" type="button">2</button>
+<button class="w-9 h-9 rounded-lg bg-surface-secondary border border-border-slate font-caption text-caption text-text-secondary hover:text-text-primary" type="button">3</button>
+<button class="px-3 h-9 rounded-lg bg-surface-secondary border border-border-slate font-caption text-caption text-text-secondary hover:text-text-primary" type="button">Next</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    const announcements = [
+      'Peak Hour Protocol (11:30–13:30) active across all 6 campus canteens.',
+      'New Merchant Joined: Warung Nusantara (Kantin Pusat) now accepting QRIS.',
+      'Monthly Settlement Report for September 2026 is ready for export.'
+    ];
+    let currentAnnouncement = 0;
+
+    function cycleAnnouncement(dir) {
+      currentAnnouncement = (currentAnnouncement + dir + announcements.length) % announcements.length;
+      document.getElementById('announcement-text').textContent = announcements[currentAnnouncement];
+    }
+
+    // Date range toggle micro-interaction
+    const rangeData = {
+      today: { orders: '1,248', active: '42', sales: 'Rp 18.450.000' },
+      '7d': { orders: '8,412', active: '42', sales: 'Rp 124.800.000' },
+      '30d': { orders: '34,920', active: '42', sales: 'Rp 512.350.000' }
+    };
+
+    document.querySelectorAll('.date-range-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.date-range-btn').forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-text-primary');
+          b.classList.add('text-text-secondary');
+        });
+        btn.classList.add('bg-primary-container', 'text-text-primary');
+        btn.classList.remove('text-text-secondary');
+        const d = rangeData[btn.dataset.range];
+        document.getElementById('kpi-orders').textContent = d.orders;
+        document.getElementById('kpi-sales').textContent = d.sales;
+      });
+    });
+
+    // Reports table filtering
+    function filterReports() {
+      const code = document.getElementById('filter-code').value.toLowerCase();
+      const canteen = document.getElementById('filter-canteen').value;
+      const status = document.getElementById('filter-status').value;
+      const payment = document.getElementById('filter-payment').value;
+
+      document.querySelectorAll('#reports-tbody tr').forEach(row => {
+        const matchCode = row.dataset.code.toLowerCase().includes(code);
+        const matchCanteen = canteen === 'all' || row.dataset.canteen === canteen;
+        const matchStatus = status === 'all' || row.dataset.status === status;
+        const matchPayment = payment === 'all' || row.dataset.payment === payment;
+        row.style.display = (matchCode && matchCanteen && matchStatus && matchPayment) ? '' : 'none';
+      });
+    }
+
+    ['filter-code', 'filter-canteen', 'filter-status', 'filter-payment'].forEach(id => {
+      document.getElementById(id).addEventListener('input', filterReports);
+      document.getElementById(id).addEventListener('change', filterReports);
+    });
+  </script>
+</body></html>

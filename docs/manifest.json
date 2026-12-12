@@ -1,0 +1,19 @@
+{
+  "name": "Kantin racing UIM",
+  "short_name": "Kantin UIM",
+  "description": "Pemesanan dan operasional kantin kampus.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071b36",
+  "theme_color": "#071b36",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu Management — Kantin racing UIM</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "badge-ready-text": "#6B21A8",
+            "surface-bright": "#283956",
+            "on-tertiary": "#472a00",
+            "badge-danger-text": "#991B1B",
+            "on-tertiary-container": "#ffeedd",
+            "inverse-on-surface": "#1f314d",
+            "on-surface-variant": "#c3c6d7",
+            "bg-sidebar": "#0B2345",
+            "outline-variant": "#434655",
+            "on-background": "#d6e3ff",
+            "danger-red": "#DC2626",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#00174b",
+            "surface-container": "#0c203b",
+            "surface-container-low": "#081c37",
+            "surface-secondary": "#163861",
+            "badge-success-text": "#166534",
+            "secondary-container": "#00b954",
+            "border-slate": "#29476B",
+            "tertiary-fixed": "#ffddb8",
+            "inverse-primary": "#0053db",
+            "primary": "#b4c5ff",
+            "surface-container-highest": "#243551",
+            "badge-pending-text": "#854D0E",
+            "surface-tint": "#b4c5ff",
+            "badge-unavailable-text": "#334155",
+            "surface-card": "#102D54",
+            "secondary-fixed": "#6bff8f",
+            "on-secondary-container": "#004119",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary-container": "#eeefff",
+            "on-secondary": "#003915",
+            "on-tertiary-fixed-variant": "#653e00",
+            "inverse-surface": "#d6e3ff",
+            "badge-processing-text": "#1D4ED8",
+            "primary-container": "#2563eb",
+            "on-secondary-fixed-variant": "#005321",
+            "surface-variant": "#243551",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#00132e",
+            "text-secondary": "#C2D0E2",
+            "bg-primary": "#071B36",
+            "badge-success-bg": "#DCFCE7",
+            "badge-ready-bg": "#F3E8FF",
+            "surface-container-lowest": "#000e25",
+            "on-error": "#690005",
+            "error-container": "#93000a",
+            "on-surface": "#d6e3ff",
+            "primary-fixed": "#dbe1ff",
+            "surface": "#00132e",
+            "outline": "#8d90a0",
+            "tertiary": "#ffb95f",
+            "secondary-fixed-dim": "#4ae176",
+            "tertiary-fixed-dim": "#ffb95f",
+            "badge-processing-bg": "#DBEAFE",
+            "background": "#00132e",
+            "on-secondary-fixed": "#002109",
+            "error": "#ffb4ab",
+            "on-primary": "#002a78",
+            "badge-pending-bg": "#FEF9C3",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-container": "#996100",
+            "secondary": "#4ae176",
+            "badge-unavailable-bg": "#E2E8F0",
+            "badge-danger-bg": "#FEE2E2",
+            "surface-container-high": "#182a46",
+            "text-primary": "#F8FAFC"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "page-title": ["\"Inter, Roboto, sans-serif\""],
+            "card-title": ["\"Inter, Roboto, sans-serif\""],
+            "page-title-mobile": ["\"Inter, Roboto, sans-serif\""],
+            "section-title": ["\"Inter, Roboto, sans-serif\""],
+            "body-lg": ["\"Inter, Roboto, sans-serif\""],
+            "label-md": ["\"Inter, Roboto, sans-serif\""],
+            "label-lg": ["\"Inter, Roboto, sans-serif\""],
+            "body-md": ["\"Inter, Roboto, sans-serif\""],
+            "caption": ["\"Inter, Roboto, sans-serif\""],
+            "section-subtitle": ["\"Inter, Roboto, sans-serif\""]
+          },
+          "fontSize": {
+            "page-title": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "card-title": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "page-title-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "section-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "section-subtitle": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-bg-primary text-text-primary antialiased min-h-screen overflow-x-hidden">
+<!-- SideNavBar (Fixed 220px on Desktop) -->
+<aside class="fixed left-0 top-0 h-screen w-[220px] flex flex-col justify-between p-4 z-40 bg-bg-sidebar dark:bg-bg-sidebar border-r border-border-slate dark:border-border-slate transition-transform duration-200 -translate-x-full lg:translate-x-0" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-2 mb-6">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-text-primary" data-icon="restaurant">restaurant</span>
+</div>
+<div class="min-w-0">
+<div class="text-card-title font-card-title text-text-primary dark:text-text-primary truncate leading-tight">Kantin racing UIM</div>
+<div class="text-caption font-caption text-text-secondary truncate">Operations Portal</div>
+</div>
+</div>
+<!-- Primary Navigation Tabs -->
+<nav aria-label="Sidebar Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Order Queue</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md bg-primary-container dark:bg-primary-container text-text-primary dark:text-text-primary rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span>Menu Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Users &amp; Roles</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab & Operator Profile -->
+<div class="space-y-3 pt-4 border-t border-border-slate">
+<a class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] text-label-md font-label-md text-text-secondary dark:text-text-secondary rounded-lg hover:bg-surface-secondary dark:hover:bg-surface-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help &amp; Support</span>
+</a>
+<div class="flex items-center gap-2.5 px-2 py-2 rounded-lg bg-surface-card border border-border-slate">
+<img class="w-8 h-8 rounded-full object-cover border border-border-slate shrink-0" data-alt="Portrait of a friendly Indonesian canteen operations manager wearing a neat navy polo shirt in a modern, softly lit campus office setting. The background is deep navy blue, matching the corporate dark-mode UI aesthetic with crisp lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqcH6Bcfh-jd-Tk0Ybl0j7tjuJ3mT8WLtcdrvfYZ1fvZpWeDCFZilLzxkCRkMUffVkaNb8VSK5PHDLLrlghQIeIx8qviiB1ys3BnX1wVIrs5Y10PbBl9I1cWVwYwrIHMGvCzi6LStFBsaLXy1YpBY1jN5KCEO5jz9S4d9UXpoHOdv9IhHE-Hh14q0UxAdVeYMO7khAXYXfgyw15AdFVXRKWTaqoav4BXLCK9Glwv0"/>
+<div class="min-w-0">
+<div class="text-caption font-caption text-text-primary font-semibold truncate">Budi Santoso</div>
+<div class="text-caption font-caption text-text-secondary truncate">Vendor Admin</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="lg:pl-[220px] flex flex-col min-h-screen">
+<!-- TopNavBar (64px) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full h-16 px-4 md:px-6 bg-bg-primary dark:bg-bg-primary border-b border-border-slate dark:border-border-slate">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg text-text-secondary hover:bg-surface-secondary hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="lg:hidden text-section-subtitle font-section-subtitle text-text-primary dark:text-text-primary">Kantin racing UIM</span>
+<!-- Desktop Top Nav Links -->
+<nav aria-label="Top Navigation" class="hidden md:flex items-center gap-6 ml-2">
+<a class="text-label-md font-label-md text-primary dark:text-primary border-b-2 border-primary-container dark:border-primary-container pb-1 font-semibold transition-colors duration-150" href="#">Menu</a>
+<a class="text-label-md font-label-md text-text-secondary dark:text-text-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">Orders</a>
+<a class="text-label-md font-label-md text-text-secondary dark:text-text-secondary hover:text-text-primary dark:hover:text-text-primary transition-colors duration-150" href="#">Checkout</a>
+</nav>
+</div>
+<!-- Right Controls: Search, Notifications, Cart, Profile -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center relative">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary pointer-events-none" data-icon="search">search</span>
+<input class="w-48 md:w-64 h-10 pl-10 pr-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Quick search..." type="text"/>
+</div>
+<button aria-label="Notifications" class="relative flex items-center justify-center w-11 h-11 rounded-lg text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-danger-red"></span>
+</button>
+<button class="hidden sm:inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-surface-secondary border border-border-slate text-label-lg font-label-lg text-text-primary hover:bg-surface-bright transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span>Cart</span>
+</button>
+<img class="w-9 h-9 rounded-full object-cover border border-border-slate" data-alt="Close-up avatar of a campus canteen vendor operator in a clean dark navy workspace, soft studio lighting, professional corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuVI_MwbkEjaBkvmFaH9DtGdNnlC1KtxrRFtNwNg71CwudghxlUBzyE8SBRNV9e8kW4Yc0-juvO9J3wzHIGLQH0wMWwMHf62RgASC45cTyW_wLjU-jpJzbvfDP4RC2r91XhywAZkN9ZJua8yd9pYELUCNrprHKZQEjbgQ7o7qkCAPs3t7wk_Zmg04wnr7I0cvVUWoNpcEOE57Vvef4ODY8uyL7jtWwpU4PSrP6eE0"/>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-4 md:p-6 space-y-6">
+<!-- Page Header & Context -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="text-page-title-mobile md:text-page-title font-page-title-mobile md:font-page-title text-text-primary">Vendor Menu Management</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-badge-processing-bg text-badge-processing-text text-caption font-caption font-semibold">
+<span class="material-symbols-outlined !text-[14px]" data-icon="storefront">storefront</span>
+              Kantin Utama UIM • Stall #04
+            </span>
+</div>
+<p class="text-body-md font-body-md text-text-secondary">Manage daily dishes, pricing, stock availability, and menu photos for campus orders.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-primary-container text-text-primary text-label-lg font-label-lg hover:bg-inverse-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-bg-primary shrink-0" id="open-add-panel-btn" type="button">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>Add menu item</span>
+</button>
+</div>
+<!-- Filter & Search Toolbar -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface-card border border-border-slate rounded-xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" data-icon="search">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="menu-search" placeholder="Search menu name or description..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2">
+<label class="text-label-md font-label-md text-text-secondary whitespace-nowrap" for="category-filter">Category:</label>
+<select class="h-11 px-3 pr-8 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container" id="category-filter">
+<option value="All">All Categories</option>
+<option value="Main Course">Main Course</option>
+<option value="Snacks">Snacks</option>
+<option value="Beverages">Beverages</option>
+<option value="Desserts">Desserts</option>
+</select>
+</div>
+<div class="text-caption font-caption text-text-secondary px-2">
+            Showing <span class="text-text-primary font-semibold" id="item-count">5</span> items
+          </div>
+</div>
+</div>
+<!-- Content Grid: Table + Side Add/Edit Panel -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Compact Menu Management Table Card -->
+<section class="xl:col-span-8 bg-surface-card border border-border-slate rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.18)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary border-b border-border-slate">
+<th class="py-3.5 px-4 text-caption font-caption text-text-secondary uppercase tracking-wider">Photo</th>
+<th class="py-3.5 px-4 text-caption font-caption text-text-secondary uppercase tracking-wider">Menu Name</th>
+<th class="py-3.5 px-4 text-caption font-caption text-text-secondary uppercase tracking-wider">Category</th>
+<th class="py-3.5 px-4 text-caption font-caption text-text-secondary uppercase tracking-wider">Price (Rp)</th>
+<th class="py-3.5 px-4 text-caption font-caption text-text-secondary uppercase tracking-wider">Availability</th>
+<th class="py-3.5 px-4 text-caption font-caption text-text-secondary uppercase tracking-wider">Last Updated</th>
+<th class="py-3.5 px-4 text-caption font-caption text-text-secondary uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-slate" id="menu-table-body">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+</section>
+<!-- Side Add & Edit Menu Item Panel -->
+<aside class="xl:col-span-4 bg-surface-card border border-border-slate rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.18)]" id="editor-panel">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-border-slate">
+<div>
+<h2 class="text-card-title font-card-title text-text-primary" id="panel-title">Add Menu Item</h2>
+<p class="text-caption font-caption text-text-secondary">Fill in the details below to publish to the canteen menu.</p>
+</div>
+<button aria-label="Close panel" class="flex items-center justify-center w-9 h-9 rounded-lg text-text-secondary hover:bg-surface-secondary hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container" id="close-panel-btn" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<form class="space-y-4" id="menu-form">
+<input id="edit-item-id" type="hidden" value=""/>
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="item-name">Name</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="item-name" placeholder="e.g., Nasi Goreng Spesial UIM" required="" type="text"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="item-description">Description</label>
+<textarea class="w-full p-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="item-description" placeholder="Short description of ingredients or portion size..." rows="2"></textarea>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="item-category">Category</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container" id="item-category">
+<option value="Main Course">Main Course</option>
+<option value="Snacks">Snacks</option>
+<option value="Beverages">Beverages</option>
+<option value="Desserts">Desserts</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="item-price">Price (Rp)</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-secondary border border-border-slate text-label-md font-label-md text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary-container" id="item-price" min="1000" placeholder="18000" required="" step="500" type="number"/>
+</div>
+</div>
+<!-- Photo Upload Dropzone -->
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5">Photo upload</label>
+<div class="border-2 border-dashed border-border-slate rounded-lg bg-surface-secondary p-4 text-center hover:border-primary-container transition-colors duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-1" data-icon="cloud_upload">cloud_upload</span>
+<p class="text-label-md font-label-md text-text-primary">Click to upload or drag &amp; drop</p>
+<p class="text-caption font-caption text-text-secondary">PNG, JPG up to 2MB (4:3 recommended)</p>
+</div>
+</div>
+<!-- Availability Toggle -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary border border-border-slate">
+<div>
+<div class="text-label-md font-label-md text-text-primary">Availability</div>
+<div class="text-caption font-caption text-text-secondary">Show item as orderable to students</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="item-available" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-card border border-border-slate peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-container rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-text-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center gap-3 pt-2">
+<button class="flex-1 min-h-[44px] px-4 rounded-lg bg-primary-container text-text-primary text-label-lg font-label-lg hover:bg-inverse-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="submit">
+                Save changes
+              </button>
+<button class="min-h-[44px] px-4 rounded-lg bg-surface-secondary border border-border-slate text-text-primary text-label-lg font-label-lg hover:bg-surface-bright transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" id="cancel-form-btn" type="button">
+                Cancel
+              </button>
+</div>
+</form>
+</aside>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Bar -->
+<nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-bg-sidebar border-t border-border-slate flex justify-around items-center h-16 px-2">
+<a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-caption font-caption">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-caption font-caption">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="text-caption font-caption font-semibold">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-caption font-caption">Settings</span>
+</a>
+</nav>
+<script>
+    const menuItems = [
+      {
+        id: 1,
+        name: "Nasi Goreng Spesial UIM",
+        description: "Fried rice with sunny-side egg, shredded chicken, and crackers.",
+        category: "Main Course",
+        price: 18000,
+        available: true,
+        updated: "Today, 08:45",
+        alt: "Appetizing plate of Indonesian Nasi Goreng Spesial with a sunny-side-up egg, sliced cucumber, and crispy crackers served on a dark ceramic plate, moody warm food photography against a deep navy background."
+      },
+      {
+        id: 2,
+        name: "Ayam Geprek Sambal Matah",
+        description: "Crispy smashed chicken with fresh Balinese sambal matah & rice.",
+        category: "Main Course",
+        price: 20000,
+        available: true,
+        updated: "Today, 08:30",
+        alt: "Crispy golden Indonesian Ayam Geprek topped with fresh Balinese sambal matah, served with steamed white rice on a dark slate surface, studio food lighting."
+      },
+      {
+        id: 3,
+        name: "Es Teh Manis Jumbo",
+        description: "Chilled sweet jasmine iced tea in a 500ml cup.",
+        category: "Beverages",
+        price: 5000,
+        available: true,
+        updated: "Yesterday, 16:10",
+        alt: "Refreshing tall glass of Indonesian Es Teh Manis iced tea with condensation droplets and ice cubes, lit against a dark navy blue studio backdrop."
+      },
+      {
+        id: 4,
+        name: "Pisang Goreng Keju",
+        description: "Crispy fried banana topped with grated cheddar & chocolate.",
+        category: "Snacks",
+        price: 12000,
+        available: false,
+        updated: "Yesterday, 14:20",
+        alt: "Golden crispy Indonesian Pisang Goreng Keju topped with generous grated cheddar cheese and chocolate drizzle on a dark plate, warm appetizing lighting."
+      },
+      {
+        id: 5,
+        name: "Es Campur Kampus",
+        description: "Shaved ice dessert with grass jelly, avocado, and condensed milk.",
+        category: "Desserts",
+        price: 15000,
+        available: true,
+        updated: "2 days ago",
+        alt: "Colorful bowl of Indonesian Es Campur dessert with shaved ice, avocado, grass jelly, and sweet syrup, crisp food photography on a dark navy table."
+      }
+    ];
+
+    const tbody = document.getElementById("menu-table-body");
+    const searchInput = document.getElementById("menu-search");
+    const categoryFilter = document.getElementById("category-filter");
+    const itemCountEl = document.getElementById("item-count");
+    const form = document.getElementById("menu-form");
+    const panelTitle = document.getElementById("panel-title");
+    const editIdInput = document.getElementById("edit-item-id");
+    const nameInput = document.getElementById("item-name");
+    const descInput = document.getElementById("item-description");
+    const catInput = document.getElementById("item-category");
+    const priceInput = document.getElementById("item-price");
+    const availInput = document.getElementById("item-available");
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function renderTable() {
+      const query = searchInput.value.toLowerCase();
+      const cat = categoryFilter.value;
+
+      const filtered = menuItems.filter(item => {
+        const matchesQuery = item.name.toLowerCase().includes(query) || item.description.toLowerCase().includes(query);
+        const matchesCat = cat === "All" || item.category === cat;
+        return matchesQuery && matchesCat;
+      });
+
+      itemCountEl.textContent = filtered.length;
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-surface-secondary/50 transition-colors duration-150">
+          <td class="py-3 px-4">
+            <img src="placeholder" data-alt="${item.alt}" class="w-12 h-12 rounded-lg object-cover border border-border-slate bg-surface-secondary">
+          </td>
+          <td class="py-3 px-4">
+            <div class="text-label-lg font-label-lg text-text-primary">${item.name}</div>
+            <div class="text-caption font-caption text-text-secondary line-clamp-1">${item.description}</div>
+          </td>
+          <td class="py-3 px-4 text-label-md font-label-md text-text-secondary whitespace-nowrap">${item.category}</td>
+          <td class="py-3 px-4 text-label-lg font-label-lg text-text-primary whitespace-nowrap">${formatRupiah(item.price)}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption font-semibold ${item.available ? 'bg-badge-success-bg text-badge-success-text' : 'bg-badge-unavailable-bg text-badge-unavailable-text'}">
+                ${item.available ? 'Available' : 'Unavailable'}
+              </span>
+              <button type="button" onclick="toggleAvailability(${item.id})" class="relative inline-flex items-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container rounded-full" aria-label="Toggle availability for ${item.name}">
+                <span class="w-9 h-5 rounded-full transition-colors duration-150 ${item.available ? 'bg-primary-container' : 'bg-surface-secondary border border-border-slate'} flex items-center px-0.5">
+                  <span class="w-4 h-4 rounded-full bg-text-primary transition-transform duration-150 ${item.available ? 'translate-x-4' : 'translate-x-0'}"></span>
+                </span>
+              </button>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-caption font-caption text-text-secondary whitespace-nowrap">${item.updated}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-2">
+              <button type="button" onclick="editItem(${item.id})" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded-lg bg-surface-secondary border border-border-slate text-caption font-caption text-text-primary hover:bg-surface-bright transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container">
+                Edit
+              </button>
+              <button type="button" onclick="deleteItem(${item.id})" class="inline-flex items-center justify-center min-h-[36px] px-3 rounded-lg bg-danger-red text-text-primary text-caption font-caption hover:opacity-90 transition-opacity duration-150 focus:outline-none focus:ring-2 focus:ring-danger-red">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.toggleAvailability = function(id) {
+      const item = menuItems.find(i => i.id === id);
+      if (item) {
+        item.available = !item.available;
+        item.updated = "Just now";
+        renderTable();
+      }
+    };
+
+    window.editItem = function(id) {
+      const item = menuItems.find(i => i.id === id);
+      if (!item) return;
+      panelTitle.textContent = "Edit Menu Item";
+      editIdInput.value = item.id;
+      nameInput.value = item.name;
+      descInput.value = item.description;
+      catInput.value = item.category;
+      priceInput.value = item.price;
+      availInput.checked = item.available;
+      nameInput.focus();
+    };
+
+    window.deleteItem = function(id) {
+      const idx = menuItems.findIndex(i => i.id === id);
+      if (idx !== -1) {
+        menuItems.splice(idx, 1);
+        renderTable();
+      }
+    };
+
+    function resetForm() {
+      panelTitle.textContent = "Add Menu Item";
+      editIdInput.value = "";
+      form.reset();
+      availInput.checked = true;
+    }
+
+    document.getElementById("open-add-panel-btn").addEventListener("click", () => {
+      resetForm();
+      nameInput.focus();
+    });
+
+    document.getElementById("cancel-form-btn").addEventListener("click", resetForm);
+    document.getElementById("close-panel-btn").addEventListener("click", resetForm);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = editIdInput.value ? Number(editIdInput.value) : null;
+      if (id) {
+        const item = menuItems.find(i => i.id === id);
+        if (item) {
+          item.name = nameInput.value.trim();
+          item.description = descInput.value.trim();
+          item.category = catInput.value;
+          item.price = Number(priceInput.value);
+          item.available = availInput.checked;
+          item.updated = "Just now";
+        }
+      } else {
+        menuItems.unshift({
+          id: Date.now(),
+          name: nameInput.value.trim(),
+          description: descInput.value.trim() || "Freshly prepared campus canteen dish.",
+          category: catInput.value,
+          price: Number(priceInput.value),
+          available: availInput.checked,
+          updated: "Just now",
+          alt: "Freshly prepared Indonesian campus canteen dish served on a clean plate with warm studio lighting against a deep navy blue background."
+        });
+      }
+      resetForm();
+      renderTable();
+    });
+
+    searchInput.addEventListener("input", renderTable);
+    categoryFilter.addEventListener("change", renderTable);
+
+    // Mobile sidebar toggle
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+    });
+
+    renderTable();
+  </script>
+</body></html>

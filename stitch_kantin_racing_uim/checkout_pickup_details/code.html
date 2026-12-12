@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout &amp; Pickup Details — Kantin racing UIM</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "badge-ready-text": "#6B21A8",
+            "surface-bright": "#283956",
+            "on-tertiary": "#472a00",
+            "badge-danger-text": "#991B1B",
+            "on-tertiary-container": "#ffeedd",
+            "inverse-on-surface": "#1f314d",
+            "on-surface-variant": "#c3c6d7",
+            "bg-sidebar": "#0B2345",
+            "outline-variant": "#434655",
+            "on-background": "#d6e3ff",
+            "danger-red": "#DC2626",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#00174b",
+            "surface-container": "#0c203b",
+            "surface-container-low": "#081c37",
+            "surface-secondary": "#163861",
+            "badge-success-text": "#166534",
+            "secondary-container": "#00b954",
+            "border-slate": "#29476B",
+            "tertiary-fixed": "#ffddb8",
+            "inverse-primary": "#0053db",
+            "primary": "#b4c5ff",
+            "surface-container-highest": "#243551",
+            "badge-pending-text": "#854D0E",
+            "surface-tint": "#b4c5ff",
+            "badge-unavailable-text": "#334155",
+            "surface-card": "#102D54",
+            "secondary-fixed": "#6bff8f",
+            "on-secondary-container": "#004119",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary-container": "#eeefff",
+            "on-secondary": "#003915",
+            "on-tertiary-fixed-variant": "#653e00",
+            "inverse-surface": "#d6e3ff",
+            "badge-processing-text": "#1D4ED8",
+            "primary-container": "#2563eb",
+            "on-secondary-fixed-variant": "#005321",
+            "surface-variant": "#243551",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#00132e",
+            "text-secondary": "#C2D0E2",
+            "bg-primary": "#071B36",
+            "badge-success-bg": "#DCFCE7",
+            "badge-ready-bg": "#F3E8FF",
+            "surface-container-lowest": "#000e25",
+            "on-error": "#690005",
+            "error-container": "#93000a",
+            "on-surface": "#d6e3ff",
+            "primary-fixed": "#dbe1ff",
+            "surface": "#00132e",
+            "outline": "#8d90a0",
+            "tertiary": "#ffb95f",
+            "secondary-fixed-dim": "#4ae176",
+            "tertiary-fixed-dim": "#ffb95f",
+            "badge-processing-bg": "#DBEAFE",
+            "background": "#00132e",
+            "on-secondary-fixed": "#002109",
+            "error": "#ffb4ab",
+            "on-primary": "#002a78",
+            "badge-pending-bg": "#FEF9C3",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-container": "#996100",
+            "secondary": "#4ae176",
+            "badge-unavailable-bg": "#E2E8F0",
+            "badge-danger-bg": "#FEE2E2",
+            "surface-container-high": "#182a46",
+            "text-primary": "#F8FAFC"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "page-title": ["\"Inter, Roboto, sans-serif\""],
+            "card-title": ["\"Inter, Roboto, sans-serif\""],
+            "page-title-mobile": ["\"Inter, Roboto, sans-serif\""],
+            "section-title": ["\"Inter, Roboto, sans-serif\""],
+            "body-lg": ["\"Inter, Roboto, sans-serif\""],
+            "label-md": ["\"Inter, Roboto, sans-serif\""],
+            "label-lg": ["\"Inter, Roboto, sans-serif\""],
+            "body-md": ["\"Inter, Roboto, sans-serif\""],
+            "caption": ["\"Inter, Roboto, sans-serif\""],
+            "section-subtitle": ["\"Inter, Roboto, sans-serif\""]
+          },
+          "fontSize": {
+            "page-title": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "card-title": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "page-title-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "section-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "section-subtitle": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-elevation {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+  </style>
+</head>
+<body class="bg-bg-primary text-text-primary min-h-screen antialiased selection:bg-primary-container selection:text-text-primary">
+<!-- Top Navigation Bar (Focused Transactional Header) -->
+<header class="sticky top-0 z-30 bg-bg-sidebar/95 backdrop-blur-sm shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<span class="font-section-subtitle text-section-subtitle font-bold tracking-tight text-text-primary">Kantin racing UIM</span>
+</div>
+<a class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-surface-secondary border border-border-slate text-text-primary font-label-md text-label-md hover:bg-surface-bright transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-bg-sidebar" href="#menu">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to menu</span>
+</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+<!-- Page Header -->
+<div class="mb-6 sm:mb-8">
+<div class="flex items-center gap-2 text-text-secondary font-caption text-caption mb-2">
+<span>Menu</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Checkout &amp; Pickup</span>
+</div>
+<h1 class="font-page-title-mobile sm:font-page-title text-page-title-mobile sm:text-page-title text-text-primary">Checkout &amp; Pickup Details</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Review your selected items, choose your pickup window, and confirm your order.</p>
+</div>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Pickup Details & Editable Items -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Pickup Details Form Card -->
+<section class="bg-surface-card border border-border-slate rounded-xl p-5 sm:p-6 card-elevation">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-9 h-9 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div>
+<h2 class="font-card-title text-card-title text-text-primary">Pickup Details</h2>
+<p class="font-caption text-caption text-text-secondary">Select when and where you will collect your order</p>
+</div>
+</div>
+<form class="space-y-5" id="pickup-form" onsubmit="return false;">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Pickup Time Selector -->
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-2" for="pickup-time">
+                  Pickup Time
+                </label>
+<div class="relative">
+<select class="w-full min-h-[44px] bg-surface-secondary border border-border-slate rounded-lg px-3.5 py-2.5 text-text-primary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors duration-150" id="pickup-time" name="pickup_time">
+<option value="asap">ASAP (approx. 15 mins)</option>
+<option selected="" value="12:15">12:15 PM — Lunch Peak</option>
+<option value="12:30">12:30 PM</option>
+<option value="12:45">12:45 PM</option>
+<option value="13:00">01:00 PM</option>
+</select>
+</div>
+</div>
+<!-- Canteen Location -->
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-2" for="canteen-location">
+                  Canteen Location
+                </label>
+<div class="relative">
+<select class="w-full min-h-[44px] bg-surface-secondary border border-border-slate rounded-lg px-3.5 py-2.5 text-text-primary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors duration-150" id="canteen-location" name="canteen_location">
+<option selected="" value="utama-04">Kantin Utama UIM — Stall 04</option>
+<option value="utama-02">Kantin Utama UIM — Stall 02</option>
+<option value="teknik-01">Kantin Fakultas Teknik — Stall 01</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Optional Order Note -->
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-2" for="order-note">
+                Optional Order Note
+              </label>
+<textarea class="w-full bg-surface-secondary border border-border-slate rounded-lg px-3.5 py-2.5 text-text-primary placeholder:text-text-secondary font-label-md text-label-md focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors duration-150 resize-none" id="order-note" name="order_note" placeholder="e.g., Less spicy, separate sambal, no ice for drinks..." rows="3"></textarea>
+</div>
+</form>
+</section>
+<!-- Manual Payment Info Callout -->
+<div class="bg-surface-secondary border border-border-slate rounded-xl p-4 sm:p-5 flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-badge-processing-bg text-badge-processing-text flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-text-primary">Manual Payment at Pickup</h3>
+<p class="font-label-md text-label-md text-text-secondary mt-1">
+              Payment is made manually at pickup and recorded by the vendor. No card or online-payment fields are required here. Please have your order code ready when collecting your meal.
+            </p>
+</div>
+</div>
+<!-- Editable Item Quantity Rows Card -->
+<section class="bg-surface-card border border-border-slate rounded-xl p-5 sm:p-6 card-elevation">
+<div class="flex items-center justify-between gap-4 mb-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-secondary border border-border-slate flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</div>
+<div>
+<h2 class="font-card-title text-card-title text-text-primary">Order Items</h2>
+<p class="font-caption text-caption text-text-secondary">Adjust quantities or remove items before placing order</p>
+</div>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-secondary border border-border-slate font-caption text-caption text-text-secondary" id="item-count-badge">
+              3 items
+            </span>
+</div>
+<div class="divide-y divide-border-slate" id="cart-items-list">
+<!-- Item 1 -->
+<div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-item-id="1" data-name="Nasi Goreng Spesial" data-price="18000" data-qty="1">
+<div class="flex items-center gap-3.5 min-w-0">
+<img class="w-16 h-16 rounded-lg object-cover border border-border-slate shrink-0" data-alt="A freshly plated Indonesian Nasi Goreng Spesial served on a dark ceramic dish with a sunny-side-up egg, crispy fried shallots, and sliced cucumber. Photographed in a clean, modern campus canteen setting with soft ambient lighting and deep navy tones matching a sleek dark-mode operational UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBibUtoI9Guk20iBBMnVa8V_GGDLPFbGVQ-wpGphyGakCtTaBf3m5AMKReSdQ5dnPT44CdBFMNAE8K6s_Gm2Ngk8EBhJuqcoyN_fvauaEuICSFe_yuMVkIt0McDn5ulFXtPjTEKWp-WDqCxl5zbiktl8_PnmIO3IVIwYKTDMbRrR8U_z3nPdoGSj4dpgAabk8CfpUE0knjJw6eud6HUi1zmCqdd8BxaxbRjSghIJOc"/>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-body-md text-body-md text-text-primary truncate">Nasi Goreng Spesial</h3>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption font-semibold">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+                      Available
+                    </span>
+</div>
+<p class="font-label-md text-label-md text-text-secondary mt-1">Rp 18.000 / portion</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+<div class="inline-flex items-center bg-surface-secondary border border-border-slate rounded-lg">
+<button aria-label="Decrease quantity" class="w-11 h-11 flex items-center justify-center text-text-primary hover:bg-surface-bright rounded-l-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="updateQty(1, -1)" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display w-9 text-center font-label-lg text-label-lg text-text-primary">1</span>
+<button aria-label="Increase quantity" class="w-11 h-11 flex items-center justify-center text-text-primary hover:bg-surface-bright rounded-r-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="updateQty(1, 1)" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<button aria-label="Remove item" class="min-w-[44px] min-h-[44px] px-3 rounded-lg bg-danger-red text-text-primary inline-flex items-center justify-center gap-1.5 font-label-md text-label-md hover:opacity-90 transition-opacity duration-150 focus:outline-none focus:ring-2 focus:ring-danger-red focus:ring-offset-2 focus:ring-offset-surface-card" onclick="removeItem(1)" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span class="hidden sm:inline">Remove</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-item-id="2" data-name="Ayam Geprek Sambal Matah" data-price="20000" data-qty="2">
+<div class="flex items-center gap-3.5 min-w-0">
+<img class="w-16 h-16 rounded-lg object-cover border border-border-slate shrink-0" data-alt="Crispy Indonesian Ayam Geprek topped with fresh Sambal Matah, shallots, and lemongrass, served with steamed white rice on a dark slate plate. Clean, high-clarity food photography with subtle cool navy shadows for a modern dark-mode canteen ordering interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV4CsiOTC5OnNGzGxamowuKA6Px9RTI3mQ1Fz4dZmnHEnudPRzXenDA_fIAjYaIaHUsY5wE6hLRAc-SVK55lxiyDW4AtO5wVgfE0YJqjj5Nxj40sdYDV114AXiwogz9N27Kc5zENEUelNCOekMglbAEvHB5WEHzQyuHuJCVd2RwMQuETe7ohv1Ujqlsm5qH4e8hfExY2sua0N6Z0RRfPlBORrRzjRMCAAym3zMxs8"/>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-body-md text-body-md text-text-primary truncate">Ayam Geprek Sambal Matah</h3>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption font-semibold">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+                      Available
+                    </span>
+</div>
+<p class="font-label-md text-label-md text-text-secondary mt-1">Rp 20.000 / portion</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+<div class="inline-flex items-center bg-surface-secondary border border-border-slate rounded-lg">
+<button aria-label="Decrease quantity" class="w-11 h-11 flex items-center justify-center text-text-primary hover:bg-surface-bright rounded-l-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="updateQty(2, -1)" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display w-9 text-center font-label-lg text-label-lg text-text-primary">2</span>
+<button aria-label="Increase quantity" class="w-11 h-11 flex items-center justify-center text-text-primary hover:bg-surface-bright rounded-r-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="updateQty(2, 1)" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<button aria-label="Remove item" class="min-w-[44px] min-h-[44px] px-3 rounded-lg bg-danger-red text-text-primary inline-flex items-center justify-center gap-1.5 font-label-md text-label-md hover:opacity-90 transition-opacity duration-150 focus:outline-none focus:ring-2 focus:ring-danger-red focus:ring-offset-2 focus:ring-offset-surface-card" onclick="removeItem(2)" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span class="hidden sm:inline">Remove</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-item-id="3" data-name="Es Teh Manis" data-price="5000" data-qty="2">
+<div class="flex items-center gap-3.5 min-w-0">
+<img class="w-16 h-16 rounded-lg object-cover border border-border-slate shrink-0" data-alt="A tall clear glass of refreshing Indonesian iced sweet tea with crystal ice cubes and condensation, placed on a dark navy counter. Minimalist, crisp commercial beverage photography with cool ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACLldL5p0O09t6g56OjqcZd3vzw59QEPdX41XBrygdCJ5zCbTM65vKm6qHM_8fcovEndxgP3afdob_KQL4sBim00ChkBYNB09e3iYuyEI9BYHK-zsJ54ccWVvFrnAf5N27ecyMB6uqPq9xyKCM3eOOieygdRPJzJhXfLnA-34JMy96dtOp0xvT6SuNVDLtk2alJUcXDXah9JHorXrS6Mm33Z-pK09_lucLHbR1Pc8"/>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-body-md text-body-md text-text-primary truncate">Es Teh Manis</h3>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-badge-success-bg text-badge-success-text font-caption text-caption font-semibold">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+                      Available
+                    </span>
+</div>
+<p class="font-label-md text-label-md text-text-secondary mt-1">Rp 5.000 / cup</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+<div class="inline-flex items-center bg-surface-secondary border border-border-slate rounded-lg">
+<button aria-label="Decrease quantity" class="w-11 h-11 flex items-center justify-center text-text-primary hover:bg-surface-bright rounded-l-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="updateQty(3, -1)" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display w-9 text-center font-label-lg text-label-lg text-text-primary">2</span>
+<button aria-label="Increase quantity" class="w-11 h-11 flex items-center justify-center text-text-primary hover:bg-surface-bright rounded-r-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" onclick="updateQty(3, 1)" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<button aria-label="Remove item" class="min-w-[44px] min-h-[44px] px-3 rounded-lg bg-danger-red text-text-primary inline-flex items-center justify-center gap-1.5 font-label-md text-label-md hover:opacity-90 transition-opacity duration-150 focus:outline-none focus:ring-2 focus:ring-danger-red focus:ring-offset-2 focus:ring-offset-surface-card" onclick="removeItem(3)" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span class="hidden sm:inline">Remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-8 text-center" id="empty-cart-state">
+<span class="material-symbols-outlined text-[40px] text-text-secondary mb-2">remove_shopping_cart</span>
+<p class="font-body-md text-body-md text-text-primary">Your order is currently empty</p>
+<p class="font-label-md text-label-md text-text-secondary mt-1">Return to the menu to add items for pickup.</p>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary Card -->
+<aside class="lg:col-span-5 lg:sticky lg:top-24">
+<div class="bg-surface-card border border-border-slate rounded-xl p-5 sm:p-6 card-elevation">
+<div class="flex items-center justify-between gap-2 mb-5">
+<h2 class="font-card-title text-card-title text-text-primary">Order Summary</h2>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-badge-pending-bg text-badge-pending-text font-caption text-caption font-semibold">
+              Pay at Pickup
+            </span>
+</div>
+<!-- Summary Line Items -->
+<div class="space-y-3 mb-5" id="summary-items">
+<!-- Populated by JS -->
+</div>
+<!-- Visual Divider -->
+<div class="border-t border-border-slate my-4"></div>
+<!-- Subtotal & Total -->
+<div class="space-y-2.5 mb-6">
+<div class="flex items-center justify-between font-label-md text-label-md text-text-secondary">
+<span>Subtotal</span>
+<span class="text-text-primary" id="summary-subtotal">Rp 68.000</span>
+</div>
+<div class="flex items-center justify-between font-label-md text-label-md text-text-secondary">
+<span>Service Fee</span>
+<span class="text-text-primary">Rp 0</span>
+</div>
+<div class="border-t border-border-slate pt-3 mt-3 flex items-center justify-between">
+<span class="font-card-title text-card-title text-text-primary">Total</span>
+<span class="font-section-title text-section-title text-text-primary" id="summary-total">Rp 68.000</span>
+</div>
+</div>
+<!-- Primary Place Order Button -->
+<button class="w-full min-h-[44px] py-3 px-5 rounded-lg bg-primary-container text-text-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-95 transition-opacity duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-surface-card" id="place-order-btn" onclick="placeOrder()" type="button">
+<span>Place order</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Order Confirmation Toast/Message -->
+<div class="hidden mt-4 p-3.5 rounded-lg bg-badge-success-bg text-badge-success-text font-label-md text-label-md flex items-start gap-2.5" id="order-confirmation">
+<span class="material-symbols-outlined text-[20px] shrink-0">check_circle</span>
+<div>
+<p class="font-semibold">Order placed successfully!</p>
+<p class="text-[13px] mt-0.5">Your order has been sent to the canteen. Please pay manually at pickup.</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    function formatRupiah(amount) {
+      return 'Rp ' + amount.toLocaleString('id-ID');
+    }
+
+    function renderSummary() {
+      const itemRows = document.querySelectorAll('#cart-items-list > div[data-item-id]');
+      const summaryContainer = document.getElementById('summary-items');
+      const subtotalEl = document.getElementById('summary-subtotal');
+      const totalEl = document.getElementById('summary-total');
+      const countBadge = document.getElementById('item-count-badge');
+      const emptyState = document.getElementById('empty-cart-state');
+      const placeOrderBtn = document.getElementById('place-order-btn');
+
+      summaryContainer.innerHTML = '';
+      let subtotal = 0;
+      let totalQty = 0;
+
+      if (itemRows.length === 0) {
+        emptyState.classList.remove('hidden');
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        emptyState.classList.add('hidden');
+        placeOrderBtn.disabled = false;
+        placeOrderBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      itemRows.forEach(row => {
+        const name = row.getAttribute('data-name');
+        const price = parseInt(row.getAttribute('data-price'), 10);
+        const qty = parseInt(row.getAttribute('data-qty'), 10);
+        const lineTotal = price * qty;
+
+        subtotal += lineTotal;
+        totalQty += qty;
+
+        const lineEl = document.createElement('div');
+        lineEl.className = 'flex items-start justify-between gap-3 font-label-md text-label-md';
+        lineEl.innerHTML = `
+          <div class="text-text-secondary">
+            <span class="text-text-primary font-medium">${qty}x</span> ${name}
+          </div>
+          <div class="text-text-primary font-medium shrink-0">${formatRupiah(lineTotal)}</div>
+        `;
+        summaryContainer.appendChild(lineEl);
+      });
+
+      subtotalEl.textContent = formatRupiah(subtotal);
+      totalEl.textContent = formatRupiah(subtotal);
+      countBadge.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'}`;
+    }
+
+    function updateQty(itemId, delta) {
+      const row = document.querySelector(`#cart-items-list > div[data-item-id="${itemId}"]`);
+      if (!row) return;
+
+      let qty = parseInt(row.getAttribute('data-qty'), 10) + delta;
+      if (qty < 1) {
+        removeItem(itemId);
+        return;
+      }
+
+      row.setAttribute('data-qty', qty);
+      row.querySelector('.qty-display').textContent = qty;
+      renderSummary();
+    }
+
+    function removeItem(itemId) {
+      const row = document.querySelector(`#cart-items-list > div[data-item-id="${itemId}"]`);
+      if (row) {
+        row.remove();
+        renderSummary();
+      }
+    }
+
+    function placeOrder() {
+      const itemRows = document.querySelectorAll('#cart-items-list > div[data-item-id]');
+      if (itemRows.length === 0) return;
+
+      const confirmation = document.getElementById('order-confirmation');
+      confirmation.classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderSummary);
+  </script>
+</body></html>
