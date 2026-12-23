@@ -912,6 +912,7 @@
   function openUserForm(user = {}) {
     const root = $('#modal-root');
     root.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title"><h2 id="user-modal-title">${user.id ? 'Ubah pengguna' : 'Tambah pengguna'}</h2><form id="user-form" novalidate>
+      <p id="user-form-error" class="form-error" role="alert" hidden></p>
       <input type="hidden" name="id" value="${escapeHtml(user.id || '')}">
       <div class="field"><label for="user-name">Nama</label><input class="input" id="user-name" name="name" required value="${escapeHtml(user.name || '')}"></div>
       <div class="field section-spacer"><label for="user-email">Email kampus</label><input class="input" id="user-email" name="email" type="email" required value="${escapeHtml(user.email || '')}"></div>
@@ -1267,6 +1268,9 @@
         await createOrder(event.target);
       } else if (event.target.id === 'menu-form') await saveMenu(event.target);
       else if (event.target.id === 'user-form') {
+        const formError = $('#user-form-error', event.target);
+        formError.textContent = '';
+        formError.hidden = true;
         const submit = $('button[type="submit"]', event.target);
         submit.disabled = true;
         submit.textContent = 'Menyimpan…';
@@ -1278,6 +1282,13 @@
         }
       }
     } catch (error) {
+      if (event.target.id === 'user-form') {
+        const formError = $('#user-form-error', event.target);
+        if (formError) {
+          formError.textContent = error.message || 'Akun gagal disimpan. Periksa data dan coba lagi.';
+          formError.hidden = false;
+        }
+      }
       toast(error.message, 'error');
     }
   });
