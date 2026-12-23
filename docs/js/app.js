@@ -911,7 +911,7 @@
 
   function openUserForm(user = {}) {
     const root = $('#modal-root');
-    root.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title"><h2 id="user-modal-title">${user.id ? 'Ubah pengguna' : 'Tambah pengguna'}</h2><form id="user-form">
+    root.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title"><h2 id="user-modal-title">${user.id ? 'Ubah pengguna' : 'Tambah pengguna'}</h2><form id="user-form" novalidate>
       <input type="hidden" name="id" value="${escapeHtml(user.id || '')}">
       <div class="field"><label for="user-name">Nama</label><input class="input" id="user-name" name="name" required value="${escapeHtml(user.name || '')}"></div>
       <div class="field section-spacer"><label for="user-email">Email kampus</label><input class="input" id="user-email" name="email" type="email" required value="${escapeHtml(user.email || '')}"></div>
@@ -960,17 +960,27 @@
 
   async function saveUser(form) {
     const values = new FormData(form);
+    const name = String(values.get('name') || '').trim();
+    const email = String(values.get('email') || '').trim().toLowerCase();
+    const password = String(values.get('password') || '');
+    const role = String(values.get('role') || '');
+    const canteen = String(values.get('canteen') || '').trim();
     const user = {
       id: values.get('id') || undefined,
-      name: values.get('name').trim(),
-      email: values.get('email').trim().toLowerCase(),
-      password: values.get('password'),
-      role: values.get('role'),
-      canteen: values.get('canteen').trim(),
+      name,
+      email,
+      password,
+      role,
+      canteen,
       active: values.get('active') === 'on'
     };
-    if (!user.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)) throw new Error('Nama dan email valid wajib diisi.');
-    if (user.password && user.password.length < 12) throw new Error('Password sementara minimal 12 karakter.');
+    if (!name || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new Error('Nama (maksimal 100 karakter) dan email valid wajib diisi.');
+    }
+    if ((!user.id && !password) || (password && (password.length < 12 || password.length > 128))) {
+      throw new Error('Password sementara wajib diisi untuk akun baru dan harus berisi 12–128 karakter.');
+    }
+    if (role === ROLE_VENDOR && !canteen) throw new Error('Pilih kantin untuk akun pedagang.');
     await api('admin.users.save', user);
     readCache.clear();
     $('#modal-root').innerHTML = '';
@@ -1256,7 +1266,17 @@
         submit.disabled = true;
         await createOrder(event.target);
       } else if (event.target.id === 'menu-form') await saveMenu(event.target);
-      else if (event.target.id === 'user-form') await saveUser(event.target);
+      else if (event.target.id === 'user-form') {
+        const submit = $('button[type="submit"]', event.target);
+        submit.disabled = true;
+        submit.textContent = 'Menyimpan…';
+        try { await saveUser(event.target); } finally {
+          if (submit.isConnected) {
+            submit.disabled = false;
+            submit.textContent = 'Simpan';
+          }
+        }
+      }
     } catch (error) {
       toast(error.message, 'error');
     }
