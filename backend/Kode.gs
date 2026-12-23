@@ -274,6 +274,7 @@ function dispatch_(action, data, session) {
     case 'orders.create': return createOrder_(data, session);
     case 'orders.mine': return readOrders_(session, true);
     case 'orders.cancel': return cancelOrder_(data, session);
+    case 'orders.confirmReceived': return confirmReceivedOrder_(data, session);
     case 'orders.transition': return transitionOrder_(data, session);
     case 'vendor.orders': requireRole_(session, ['Pedagang', 'Admin']); return readOrders_(session, false);
     case 'admin.orders': requireRole_(session, ['Admin']); return readOrders_(session, false);
@@ -640,6 +641,30 @@ function transitionOrder_(data, session) {
     lock.releaseLock();
   }
   logEvent_(session, 'ORDER_STATUS', 'Pesanan', row.id, row.code + ' menjadi ' + next);
+  queueOrderNotification_('ORDER_STATUS', updated);
+  return hydrateOrder_(updated);
+}
+
+function confirmReceivedOrder_(data, session) {
+  requireRole_(session, ['Pemesan']);
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) throw safeError_('Pesanan sedang diperbarui. Silakan coba lagi.');
+  let updated;
+  let row;
+  try {
+    row = readRows_('Orders').find(function (item) { return String(item.id) === String(data.id); });
+    if (!row) throw safeError_('Pesanan tidak ditemukan.');
+    if (normalizeEmail_(row.email) !== normalizeEmail_(session.email)) throw safeError_('Pesanan ini bukan milik akun Anda.');
+    if (String(row.status) !== 'Siap diambil') throw safeError_('Pesanan hanya dapat dikonfirmasi setelah siap diambil.');
+    const now = new Date();
+    const patch = { status: 'Selesai', paymentStatus: 'Lunas', updatedAt: now };
+    const patches = {}; patches[String(row.id)] = patch;
+    patchRows_('Orders', 'id', patches);
+    updated = Object.assign({}, row, patch);
+  } finally {
+    lock.releaseLock();
+  }
+  logEvent_(session, 'ORDER_STATUS', 'Pesanan', row.id, row.code + ' dikonfirmasi Pemesan sebagai selesai');
   queueOrderNotification_('ORDER_STATUS', updated);
   return hydrateOrder_(updated);
 }

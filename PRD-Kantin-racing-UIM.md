@@ -83,6 +83,7 @@ Harga dan nama menu disalin ke `DetailPesanan` ketika pesanan dibuat agar riwaya
 - Status pesanan: `Menunggu konfirmasi`, `Diterima`, `Diproses`, `Siap diambil`, `Selesai`, `Ditolak`, `Dibatalkan`.
 - Status pembayaran: `Belum dibayar`, `Lunas`, `Dikembalikan` (bila pembatalan setelah pembayaran memang diizinkan).
 - Perubahan status harus mengikuti alur yang diizinkan. Pesanan yang sudah selesai atau ditolak tidak dapat diproses kembali tanpa tindakan admin yang tercatat.
+- Pemesan hanya dapat mengonfirmasi pesanan miliknya setelah berstatus `Siap diambil`; konfirmasi mengubah status menjadi `Selesai` dan pembayaran menjadi `Lunas`.
 
 ## 5. Persyaratan Fungsional
 
@@ -106,6 +107,7 @@ Harga dan nama menu disalin ke `DetailPesanan` ketika pesanan dibuat agar riwaya
 
 - Pedagang melihat antrean pesanan berdasarkan waktu dan status.
 - Pedagang menerima atau menolak pesanan, memperbarui status proses, serta mencatat pembayaran saat transaksi diselesaikan.
+- Pemesan dapat mengonfirmasi penerimaan pesanan yang berstatus `Siap diambil`; pesanan kemudian tampil di riwayat sebagai `Selesai`.
 - Pemesan dapat membatalkan pesanan hanya selama status dan kebijakan kantin mengizinkan.
 - Perubahan status ditampilkan kepada pemesan; notifikasi email dapat dikirim jika tersedia.
 

@@ -266,6 +266,21 @@
         saveDemo(db);
         return order;
       }
+      case 'orders.confirmReceived': {
+        if (state.role !== ROLE_CUSTOMER) throw new Error('Hanya Pemesan yang dapat mengonfirmasi pesanan.');
+        const order = db.orders.find(row => row.id === data.id);
+        if (!order) throw new Error('Pesanan tidak ditemukan.');
+        if (String(order.email).toLowerCase() !== String(state.user?.email || '').toLowerCase()) {
+          throw new Error('Pesanan ini bukan milik akun Anda.');
+        }
+        if (order.status !== 'Siap diambil') throw new Error('Pesanan hanya dapat dikonfirmasi setelah siap diambil.');
+        order.status = 'Selesai';
+        order.payment = 'Lunas';
+        order.updatedAt = new Date().toISOString();
+        state.orders = db.orders;
+        saveDemo(db);
+        return order;
+      }
       case 'orders.cancel': {
         const order = db.orders.find(row => row.id === data.id);
         if (!order || !['Menunggu', 'Diterima'].includes(order.status)) throw new Error('Pesanan tidak dapat dibatalkan pada status ini.');
@@ -513,7 +528,7 @@
       ${order.status === 'Diterima' ? `<button class="btn btn-primary btn-small" data-action="transition" data-id="${escapeHtml(order.id)}" data-status="Diproses">Mulai proses</button>` : ''}
       ${order.status === 'Diproses' ? `<button class="btn btn-primary btn-small" data-action="transition" data-id="${escapeHtml(order.id)}" data-status="Siap diambil">Tandai siap</button>` : ''}
       ${order.status === 'Siap diambil' ? `<button class="btn btn-primary btn-small" data-action="complete-order" data-id="${escapeHtml(order.id)}">Selesai & catat lunas</button>` : ''}
-    </div>` : `<div class="heading-actions">${canCancel ? `<button class="btn btn-danger btn-small" data-action="cancel-order" data-id="${escapeHtml(order.id)}">Batalkan</button>` : ''}<button class="btn btn-primary btn-small" data-action="view-order" data-id="${escapeHtml(order.id)}">${icon('eye', 15)} Detail</button></div>`;
+    </div>` : `<div class="heading-actions">${canCancel ? `<button class="btn btn-danger btn-small" data-action="cancel-order" data-id="${escapeHtml(order.id)}">Batalkan</button>` : ''}${state.role === ROLE_CUSTOMER && order.status === 'Siap diambil' ? `<button class="btn btn-primary btn-small" data-action="confirm-received" data-id="${escapeHtml(order.id)}">Konfirmasi diterima</button>` : ''}<button class="btn btn-primary btn-small" data-action="view-order" data-id="${escapeHtml(order.id)}">${icon('eye', 15)} Detail</button></div>`;
     return `<article class="card order-card">
       <div class="order-top"><div><strong>${escapeHtml(order.code)}</strong> ${badge(order.status)}<div class="order-meta section-spacer"><span>${icon('store', 14)} ${escapeHtml(order.canteen)}</span><span>${icon('clock', 14)} Ambil: ${escapeHtml(order.pickup)}</span>${vendor ? `<span>${escapeHtml(order.customer)}</span>` : ''}</div></div><div class="nowrap"><strong>${money(order.total)}</strong><div class="caption">${escapeHtml(order.payment)}</div></div></div>
       <div class="order-items"><span class="caption">Item:</span> ${escapeHtml(itemText || 'Rincian tidak tersedia')}</div>
@@ -859,6 +874,13 @@
     await api('orders.transition', { id, status, payment });
     readCache.clear();
     toast(`Status pesanan diperbarui menjadi ${status}.`, 'success');
+    await renderView();
+  }
+
+  async function confirmOrderReceived(id) {
+    await api('orders.confirmReceived', { id });
+    readCache.clear();
+    toast('Pesanan selesai dikonfirmasi dan pembayaran tercatat lunas.', 'success');
     await renderView();
   }
 
@@ -1216,6 +1238,7 @@
       }, true);
       else if (action === 'transition') showConfirm(`Ubah status menjadi ${status}?`, 'Perubahan status akan tercatat dan dapat memicu notifikasi.', () => updateOrder(id, status));
       else if (action === 'complete-order') showConfirm('Selesaikan pesanan?', 'Tandai pesanan selesai dan catat pembayaran sebagai lunas.', () => updateOrder(id, 'Selesai', 'Lunas'));
+      else if (action === 'confirm-received') showConfirm('Konfirmasi pesanan diterima?', 'Pesanan akan ditandai selesai dan pembayarannya tercatat lunas.', () => confirmOrderReceived(id));
       else if (action === 'queue-next') {
         const order = state.orders.find(row => row.id === id);
         const next = order && order.status === 'Menunggu' ? 'Diterima' : order && order.status === 'Diterima' ? 'Diproses' : 'Siap diambil';
