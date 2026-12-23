@@ -920,7 +920,7 @@
       <div class="field section-spacer"><label for="user-role">Peran</label><select class="select" id="user-role" name="role"><option>Pemesan</option><option>Pedagang</option><option>Admin</option></select></div>
       <div class="field section-spacer"><label for="user-canteen">Kantin (untuk pedagang)</label><select class="select" id="user-canteen" name="canteen"><option value="">Pilih kantin</option><option>Kantin Utama UIM — Gedung A</option><option>Kantin Ekonomi — Warung Bu Sari</option><option>Kantin Pusat — Koperasi</option></select></div>
       <label class="toggle-row section-spacer"><span>Akun aktif</span><input class="toggle" type="checkbox" name="active" ${user.status === 'Nonaktif' ? '' : 'checked'}></label>
-      <div class="modal-actions"><button class="btn btn-secondary" type="button" data-modal-close>Tutup</button><button class="btn btn-primary" type="submit">Simpan</button></div>
+      <div class="modal-actions"><button class="btn btn-secondary" type="button" data-modal-close>Tutup</button><button class="btn btn-primary" type="submit" data-action="save-user">Simpan</button></div>
     </form></section></div>`;
     $('#user-role', root).value = user.role || ROLE_CUSTOMER;
     if (user.canteen) $('#user-canteen', root).value = user.canteen;
@@ -987,6 +987,30 @@
     $('#modal-root').innerHTML = '';
     toast('Data pengguna tersimpan.', 'success');
     await renderView();
+  }
+
+  function showUserFormError(form, error) {
+    const formError = form && $('#user-form-error', form);
+    if (!formError) return;
+    formError.textContent = error && error.message || 'Akun gagal disimpan. Periksa data dan coba lagi.';
+    formError.hidden = false;
+  }
+
+  async function submitUserForm(form) {
+    const formError = $('#user-form-error', form);
+    formError.textContent = '';
+    formError.hidden = true;
+    const submit = $('button[data-action="save-user"]', form);
+    submit.disabled = true;
+    submit.textContent = 'Menyimpan…';
+    try {
+      await saveUser(form);
+    } finally {
+      if (submit.isConnected) {
+        submit.disabled = false;
+        submit.textContent = 'Simpan';
+      }
+    }
   }
 
   async function saveSettings() {
@@ -1206,6 +1230,10 @@
       else if (action === 'close-menu-form') { const slot = $('#menu-form-slot'); if (slot) slot.innerHTML = ''; }
       else if (action === 'new-user') openUserForm();
       else if (action === 'edit-user') openUserForm(state.users.find(user => user.id === id));
+      else if (action === 'save-user') {
+        event.preventDefault();
+        await submitUserForm(actionTarget.form);
+      }
       else if (action === 'save-settings') await saveSettings();
       else if (action === 'send-blast') {
         const title = $('#blast-title')?.value.trim();
@@ -1246,6 +1274,7 @@
         await renderView();
       }
     } catch (error) {
+      if (actionTarget && actionTarget.dataset.action === 'save-user') showUserFormError(actionTarget.form, error);
       console.error(`Aksi ${actionTarget.dataset.action} gagal.`, error);
       toast(error.message || 'Aksi gagal. Silakan coba lagi.', 'error');
     }
@@ -1267,27 +1296,10 @@
         submit.disabled = true;
         await createOrder(event.target);
       } else if (event.target.id === 'menu-form') await saveMenu(event.target);
-      else if (event.target.id === 'user-form') {
-        const formError = $('#user-form-error', event.target);
-        formError.textContent = '';
-        formError.hidden = true;
-        const submit = $('button[type="submit"]', event.target);
-        submit.disabled = true;
-        submit.textContent = 'Menyimpan…';
-        try { await saveUser(event.target); } finally {
-          if (submit.isConnected) {
-            submit.disabled = false;
-            submit.textContent = 'Simpan';
-          }
-        }
-      }
+      else if (event.target.id === 'user-form') await submitUserForm(event.target);
     } catch (error) {
       if (event.target.id === 'user-form') {
-        const formError = $('#user-form-error', event.target);
-        if (formError) {
-          formError.textContent = error.message || 'Akun gagal disimpan. Periksa data dan coba lagi.';
-          formError.hidden = false;
-        }
+        showUserFormError(event.target, error);
       }
       toast(error.message, 'error');
     }
