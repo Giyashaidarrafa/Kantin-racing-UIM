@@ -1,7 +1,9 @@
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const SESSION_TTL_SECONDS = 4 * 60 * 60;
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOGIN_LOCK_SECONDS = 15 * 60;
 const HEADERS = {
-  Users: ['id', 'email', 'name', 'role', 'canteenId', 'canteenName', 'phone', 'active', 'optOut', 'createdAt', 'updatedAt'],
+  Users: ['id', 'email', 'name', 'role', 'canteenId', 'canteenName', 'phone', 'active', 'optOut', 'createdAt', 'updatedAt', 'passwordSalt', 'passwordHash', 'mustChangePassword'],
   Canteens: ['id', 'name', 'location', 'openTime', 'closeTime', 'active'],
   Menu: ['id', 'canteenId', 'canteenName', 'name', 'description', 'category', 'price', 'imageUrl', 'available', 'updatedAt'],
   Orders: ['id', 'code', 'userId', 'email', 'customerName', 'canteenId', 'canteenName', 'pickupTime', 'subtotal', 'total', 'status', 'paymentStatus', 'note', 'contactPhone', 'waConsent', 'createdAt', 'updatedAt', 'idempotencyKey'],
@@ -22,7 +24,6 @@ function doGet(e) {
     const action = String((e && e.parameter && e.parameter.action) || 'health');
     let data;
     if (action === 'health') data = { status: 'ok', version: APP_VERSION };
-    else if (action === 'auth.config') data = { clientId: prop_('GOOGLE_CLIENT_ID') };
     else if (action === 'menu') data = publicMenu_();
     else throw safeError_('Aksi GET tidak dikenal.');
     return response_({ success: true, data: data, version: APP_VERSION, ms: Date.now() - started });
@@ -42,9 +43,13 @@ function doPost(e) {
     const data = request.data || {};
     let result;
     if (action === 'auth.login') result = login_(data);
+    else if (action === 'auth.password.change') result = changePassword_(data, requireSession_(request.token));
     else if (action === 'auth.me') result = { user: publicUser_(requireSession_(request.token)) };
     else {
       const session = requireSession_(request.token);
+      if (session.mustChangePassword && action !== 'auth.logout') {
+        throw safeError_('Ganti password sementara terlebih dahulu untuk melanjutkan.');
+      }
       result = dispatch_(action, data, session);
     }
     return response_({ success: true, data: result, version: APP_VERSION, ms: Date.now() - started });
@@ -118,7 +123,7 @@ function setupAppEnvironment(initialAdminEmail, allowedDomain) {
   const now = new Date();
   const users = ss.getSheetByName('Users');
   users.getRange(2, 1, 1, HEADERS.Users.length).setValues([[
-    Utilities.getUuid(), adminEmail, 'Admin UIM', 'Admin', '', '', '', true, false, now, now
+    Utilities.getUuid(), adminEmail, 'Admin UIM', 'Admin', '', '', '', true, false, now, now, '', '', false
   ]]);
   const canteens = [
     ['CAN-UTAMA', 'Kantin Utama UIM — Gedung A', 'Gedung A', '07:00', '17:00', true],
@@ -158,13 +163,27 @@ function setupAppEnvironment(initialAdminEmail, allowedDomain) {
   return ss.getUrl();
 }
 
-function configureGoogleClientId(clientId) {
-  const value = String(clientId || '').trim();
-  if (!value || !/^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/.test(value)) {
-    throw new Error('Masukkan Google OAuth Client ID Web yang valid.');
-  }
-  setProp_('GOOGLE_CLIENT_ID', value);
-  Logger.log('Google OAuth Client ID disimpan. Nilainya tidak dicatat ke log.');
+function initializeInitialAdminPassword() {
+  const email = normalizeEmail_(prop_('INITIAL_ADMIN_EMAIL'));
+  const password = prop_('INITIAL_ADMIN_PASSWORD');
+  if (!isEmail_(email) || !password) throw new Error('Atur sementara INITIAL_ADMIN_EMAIL dan INITIAL_ADMIN_PASSWORD pada Script Properties.');
+  validatePassword_(password);
+  ensureUsersSchema_();
+  const user = readRows_('Users').find(function (item) { return normalizeEmail_(item.email) === email && String(item.role) === 'Admin'; });
+  if (!user) throw new Error('Akun Admin untuk email tersebut tidak ditemukan.');
+  if (user.passwordHash) throw new Error('Password akun ini sudah pernah diatur. Reset password melalui akun Admin.');
+  const salt = newPasswordSalt_();
+  const patch = {};
+  patch[String(user.id)] = {
+    passwordSalt: salt,
+    passwordHash: hashPassword_(password, salt),
+    mustChangePassword: false,
+    updatedAt: new Date()
+  };
+  patchRows_('Users', 'id', patch);
+  delProp_('INITIAL_ADMIN_EMAIL');
+  delProp_('INITIAL_ADMIN_PASSWORD');
+  Logger.log('Password awal Admin berhasil disimpan. Nilai sementara telah dihapus dari Script Properties.');
 }
 
 function getSheet_(name) {
@@ -278,39 +297,122 @@ function dispatch_(action, data, session) {
 }
 
 function login_(data) {
-  const clientId = prop_('GOOGLE_CLIENT_ID');
-  const allowedDomain = prop_('ALLOWED_DOMAIN').toLowerCase();
-  if (!clientId || !allowedDomain) throw safeError_('Autentikasi belum dikonfigurasi. Admin harus mengatur Google OAuth Client ID dan domain kampus.');
-  const idToken = String(data.idToken || '');
-  if (idToken.length < 100 || idToken.length > 10000) throw safeError_('Token Google tidak valid.');
-  let result;
-  try {
-    const response = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(idToken), { muteHttpExceptions: true });
-    if (response.getResponseCode() !== 200) throw new Error('Google token verification failed.');
-    result = JSON.parse(response.getContentText());
-  } catch (error) {
-    throw safeError_('Verifikasi akun Google gagal. Silakan coba lagi.');
-  }
-  const email = normalizeEmail_(result.email);
-  const verified = String(result.email_verified).toLowerCase() === 'true';
-  if (!verified || result.aud !== clientId || !isEmail_(email) || email.split('@')[1] !== allowedDomain) {
-    throw safeError_('Gunakan akun Google terverifikasi dari domain kampus yang diizinkan.');
-  }
+  ensureUsersSchema_();
+  const email = normalizeEmail_(data.email);
+  const password = String(data.password || '');
+  if (!isEmail_(email) || password.length > 128) throw safeError_('Email atau kata sandi salah.');
+  assertLoginAllowed_(email);
   const users = readRows_('Users');
   let user = users.find(function (item) { return normalizeEmail_(item.email) === email; });
-  if (!user) {
-    const now = new Date();
-    user = { id: Utilities.getUuid(), email: email, name: String(result.name || email.split('@')[0]), role: 'Pemesan', canteenId: '', canteenName: '', phone: '', active: true, optOut: false, createdAt: now, updatedAt: now };
-    appendRows_('Users', [user]);
-    syncContact_(user);
+  const validPassword = user && user.passwordSalt && user.passwordHash &&
+    safeEqual_(hashPassword_(password, String(user.passwordSalt)), String(user.passwordHash));
+  if (!validPassword || !truthy_(user.active)) {
+    recordLoginFailure_(email);
+    throw safeError_('Email atau kata sandi salah.');
   }
-  if (!truthy_(user.active)) throw safeError_('Akun dinonaktifkan. Hubungi admin kantin.');
+  clearLoginFailures_(email);
+  return issueSession_(user);
+}
+
+function issueSession_(user) {
+  const now = Date.now();
+  const mustChangePassword = truthy_(user.mustChangePassword);
   const token = signToken_({
-    e: email, r: String(user.role), n: String(user.name), u: String(user.id),
-    c: String(user.canteenId || ''), cn: String(user.canteenName || ''), i: Date.now(),
-    x: Date.now() + SESSION_TTL_SECONDS * 1000
+    v: 2,
+    e: normalizeEmail_(user.email), r: String(user.role), n: String(user.name), u: String(user.id),
+    c: String(user.canteenId || ''), cn: String(user.canteenName || ''), i: now,
+    p: mustChangePassword, x: now + SESSION_TTL_SECONDS * 1000
   });
   return { token: token, user: publicUser_(user) };
+}
+
+function changePassword_(data, session) {
+  ensureUsersSchema_();
+  const password = String(data.password || '');
+  const confirmation = String(data.confirmPassword || '');
+  validatePassword_(password);
+  if (password !== confirmation) throw safeError_('Konfirmasi password tidak sama.');
+  const users = readRows_('Users');
+  const user = users.find(function (item) { return normalizeEmail_(item.email) === session.email; });
+  if (!user || !truthy_(user.active)) throw safeError_('Akun tidak aktif atau tidak ditemukan.');
+  const salt = newPasswordSalt_();
+  const patch = {};
+  patch[String(user.id)] = {
+    passwordSalt: salt,
+    passwordHash: hashPassword_(password, salt),
+    mustChangePassword: false,
+    updatedAt: new Date()
+  };
+  patchRows_('Users', 'id', patch);
+  revokeAll_(session.email);
+  const updatedUser = Object.assign({}, user, patch[String(user.id)]);
+  return issueSession_(updatedUser);
+}
+
+function ensureUsersSchema_() {
+  const sheet = getSheet_('Users');
+  const lastColumn = Math.max(sheet.getLastColumn(), 1);
+  const headers = sheet.getRange(1, 1, 1, lastColumn).getValues()[0].map(String);
+  const missing = ['passwordSalt', 'passwordHash', 'mustChangePassword'].filter(function (name) { return headers.indexOf(name) === -1; });
+  if (missing.length) sheet.getRange(1, lastColumn + 1, 1, missing.length).setValues([missing]);
+}
+
+function validatePassword_(password) {
+  if (String(password).length < 12 || String(password).length > 128) {
+    throw safeError_('Password harus berisi 12–128 karakter.');
+  }
+}
+
+function newPasswordSalt_() {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    Utilities.getUuid() + Utilities.getUuid() + Utilities.getUuid()
+  )).replace(/=+$/, '');
+}
+
+function passwordPepper_() {
+  let pepper = prop_('PASSWORD_PEPPER');
+  if (!pepper) {
+    pepper = Utilities.base64EncodeWebSafe(Utilities.computeDigest(
+      Utilities.DigestAlgorithm.SHA_256,
+      Utilities.getUuid() + Utilities.getUuid() + Utilities.getUuid()
+    ));
+    setProp_('PASSWORD_PEPPER', pepper);
+  }
+  return pepper;
+}
+
+function hashPassword_(password, salt) {
+  return Utilities.base64EncodeWebSafe(
+    Utilities.computeHmacSha256Signature(String(salt) + ':' + String(password), passwordPepper_())
+  ).replace(/=+$/, '');
+}
+
+function loginFailureKey_(email) {
+  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, normalizeEmail_(email));
+  return 'LOGIN_FAIL_' + Utilities.base64EncodeWebSafe(digest).replace(/=+$/, '');
+}
+
+function assertLoginAllowed_(email) {
+  const count = Number(CacheService.getScriptCache().get(loginFailureKey_(email))) || 0;
+  if (count >= MAX_LOGIN_ATTEMPTS) throw safeError_('Terlalu banyak percobaan masuk. Coba lagi dalam 15 menit.');
+}
+
+function recordLoginFailure_(email) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const cache = CacheService.getScriptCache();
+    const key = loginFailureKey_(email);
+    const count = Number(cache.get(key)) || 0;
+    cache.put(key, String(Math.min(count + 1, MAX_LOGIN_ATTEMPTS)), LOGIN_LOCK_SECONDS);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function clearLoginFailures_(email) {
+  CacheService.getScriptCache().remove(loginFailureKey_(email));
 }
 
 function publicUser_(user) {
@@ -323,6 +425,7 @@ function publicUser_(user) {
     canteenId: String(user.canteenId || user.c || ''),
     canteenName: String(user.canteenName || user.cn || ''),
     active: active,
+    mustChangePassword: truthy_(user.mustChangePassword || user.p),
     status: active ? 'Aktif' : 'Nonaktif'
   };
 }
@@ -351,10 +454,10 @@ function verifyToken_(token) {
     let encoded = parts[0];
     while (encoded.length % 4) encoded += '=';
     const payload = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(encoded)).getDataAsString());
-    if (!payload.e || !payload.x || payload.x < Date.now()) return null;
+    if (payload.v !== 2 || !payload.e || !payload.x || payload.x < Date.now()) return null;
     const rev = Number(prop_('REV_' + normalizeEmail_(payload.e), '0')) || 0;
     if (Number(payload.i) < rev) return null;
-    return { email: normalizeEmail_(payload.e), role: String(payload.r), name: String(payload.n || ''), id: String(payload.u || ''), canteenId: String(payload.c || ''), canteenName: String(payload.cn || '') };
+    return { email: normalizeEmail_(payload.e), role: String(payload.r), name: String(payload.n || ''), id: String(payload.u || ''), canteenId: String(payload.c || ''), canteenName: String(payload.cn || ''), mustChangePassword: payload.p === true };
   } catch (error) {
     return null;
   }
@@ -598,16 +701,20 @@ function saveMenuImage_(image) {
 }
 
 function listUsers_() {
+  ensureUsersSchema_();
   return readRows_('Users').map(publicUser_);
 }
 
 function saveUser_(data, session) {
+  ensureUsersSchema_();
   const email = normalizeEmail_(data.email);
   const name = String(data.name || '').trim();
   const role = String(data.role || 'Pemesan');
+  const password = String(data.password || '');
   if (!isEmail_(email) || !name || name.length > 100 || ['Admin', 'Pedagang', 'Pemesan'].indexOf(role) === -1) throw safeError_('Data pengguna tidak valid.');
   const users = readRows_('Users');
   const existing = users.find(function (user) { return String(user.id) === String(data.id || '') || normalizeEmail_(user.email) === email; });
+  if (!existing && !password) throw safeError_('Akun baru wajib memiliki password sementara minimal 12 karakter.');
   const canteen = role === 'Pedagang' ? resolveCanteen_(data.canteenId || data.canteen || '') : null;
   const canteenId = canteen ? String(canteen.id) : '';
   if (role === 'Pedagang' && !canteen) throw safeError_('Pilih kantin yang valid untuk akun pedagang.');
@@ -617,12 +724,20 @@ function saveUser_(data, session) {
     canteenId: canteenId, canteenName: canteen ? String(canteen.name) : '',
     phone: String(data.phone || (existing && existing.phone) || '').slice(0, 30),
     active: data.active === false ? false : true, optOut: data.optOut === true || (existing && truthy_(existing.optOut)),
-    createdAt: existing ? existing.createdAt : new Date(), updatedAt: new Date()
+    createdAt: existing ? existing.createdAt : new Date(), updatedAt: new Date(),
+    passwordSalt: existing ? String(existing.passwordSalt || '') : '',
+    passwordHash: existing ? String(existing.passwordHash || '') : '',
+    mustChangePassword: existing ? truthy_(existing.mustChangePassword) : false
   };
+  if (password) {
+    record.passwordSalt = newPasswordSalt_();
+    record.passwordHash = hashPassword_(password, record.passwordSalt);
+    record.mustChangePassword = true;
+  }
   if (existing) {
     const patch = {}; patch[String(existing.id)] = record;
     patchRows_('Users', 'id', patch);
-    if (String(existing.role) !== role || truthy_(existing.active) !== record.active || existing.canteenId !== canteenId) revokeAll_(email);
+    if (password || String(existing.role) !== role || truthy_(existing.active) !== record.active || existing.canteenId !== canteenId) revokeAll_(email);
   } else appendRows_('Users', [record]);
   syncContact_(record);
   logEvent_(session, 'USER_SAVED', 'Pengguna', record.id, email + ' diperbarui');

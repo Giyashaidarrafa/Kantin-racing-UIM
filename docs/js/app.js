@@ -28,8 +28,7 @@
     reportFilter: { from: '', to: '', status: 'Semua', canteenId: '', search: '' },
     pendingOrderKey: sessionStorage.getItem('kantin-uim-pending-order') || '',
     installPrompt: null,
-    user: null,
-    authConfig: null
+    user: null
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -401,15 +400,30 @@
       <div class="login-panel">
         <span class="login-kicker">SELAMAT DATANG</span>
         <h2>Masuk ke Kantin racing UIM</h2>
-        <p class="muted">${DEMO_MODE ? 'Pilih peran untuk mencoba pengalaman aplikasi.' : 'Gunakan akun Google kampus yang telah terdaftar.'}</p>
+        <p class="muted">${DEMO_MODE ? 'Pilih peran untuk mencoba pengalaman aplikasi.' : 'Masuk menggunakan email dan password yang diberikan admin.'}</p>
         ${DEMO_MODE
           ? `<div class="login-demo-list" aria-label="Pilihan akun demo">${demoOptions.map(([role, letter, title, description]) => `<button class="login-demo-option" type="button" data-action="demo-login" data-demo-role="${role}"><span class="login-role-mark">${letter}</span><span><strong>${title}</strong><span>${description}</span></span><span class="login-arrow" aria-hidden="true">→</span></button>`).join('')}</div>
              <p class="login-footnote"><span class="demo-banner">DEMO</span> Tidak memerlukan akun atau kata sandi. Data demo tersimpan hanya di browser ini.</p>`
-          : `<button class="btn btn-primary login-google" type="button" data-action="login"><span class="google-mark" aria-hidden="true">G</span>Masuk dengan Google</button>
-             <p class="login-footnote">Pastikan menggunakan email kampus yang diizinkan. Kami tidak menyimpan kata sandi Google Anda.</p>`}
+          : `<form id="login-form">
+               <div class="field"><label for="login-email">Email</label><input class="input" id="login-email" name="email" type="email" autocomplete="username" required></div>
+               <div class="field section-spacer"><label for="login-password">Password</label><input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+               <button class="btn btn-primary" type="submit">Masuk</button>
+             </form>
+             <p class="login-footnote">Belum punya akun atau lupa password? Hubungi admin kantin.</p>`}
         <button class="login-back" type="button" data-route="${returnRoute}">Kembali ke aplikasi</button>
       </div>
     </section>`;
+  }
+
+  function renderPasswordChange() {
+    return `${pageHeading('Ganti password sementara', 'Buat password baru sebelum melanjutkan. Gunakan minimal 12 karakter.')}
+      <section class="card" style="max-width:560px;margin:0 auto">
+        <form id="password-change-form">
+          <div class="field"><label for="new-password">Password baru</label><input class="input" id="new-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div>
+          <div class="field section-spacer"><label for="confirm-password">Ulangi password baru</label><input class="input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div>
+          <div class="modal-actions"><button class="btn btn-secondary" type="button" data-action="logout">Keluar</button><button class="btn btn-primary" type="submit">Simpan password</button></div>
+        </form>
+      </section>`;
   }
 
   function renderMenu() {
@@ -707,11 +721,15 @@
     renderSidebar();
     let html = '';
     try {
-      if (!DEMO_MODE && !state.user && !['menu', 'login'].includes(state.route)) {
-        html = `${pageHeading('Masuk ke Kantin racing UIM', 'Gunakan akun Google kampus untuk melihat pesanan dan mengelola kantin.')}${emptyState('Autentikasi diperlukan', 'Masuk menggunakan akun Google yang diizinkan.', '', '')}<div class="heading-actions" style="justify-content:center"><button class="btn btn-primary" data-action="login" type="button">Masuk dengan Google</button></div>`;
+      if (!DEMO_MODE && state.user && state.user.mustChangePassword) {
+        state.route = 'password-change';
+        html = renderPasswordChange();
+      } else if (!DEMO_MODE && !state.user && !['menu', 'login'].includes(state.route)) {
+        html = `${pageHeading('Masuk ke Kantin racing UIM', 'Gunakan akun yang diberikan admin untuk melihat pesanan dan mengelola kantin.')}${emptyState('Autentikasi diperlukan', 'Masuk menggunakan email dan password akun Anda.', '', '')}<div class="heading-actions" style="justify-content:center"><button class="btn btn-primary" data-route="login" type="button">Masuk dengan email</button></div>`;
       } else {
         switch (state.route) {
           case 'login': html = renderLogin(); break;
+          case 'password-change': html = renderPasswordChange(); break;
           case 'menu':
             if (!DEMO_MODE && !state.menu.length) state.menu = await getPublic('menu');
             html = renderMenu();
@@ -757,6 +775,10 @@
   }
 
   async function navigate(route) {
+    if (!DEMO_MODE && state.user && state.user.mustChangePassword && route !== 'password-change') {
+      toast('Ganti password sementara terlebih dahulu.', 'error');
+      return;
+    }
     const allowed = {
       [ROLE_CUSTOMER]: ['menu', 'checkout', 'orders', 'login'],
       [ROLE_VENDOR]: ['vendor', 'orders', 'menu-manage', 'reports', 'login'],
@@ -893,6 +915,7 @@
       <input type="hidden" name="id" value="${escapeHtml(user.id || '')}">
       <div class="field"><label for="user-name">Nama</label><input class="input" id="user-name" name="name" required value="${escapeHtml(user.name || '')}"></div>
       <div class="field section-spacer"><label for="user-email">Email kampus</label><input class="input" id="user-email" name="email" type="email" required value="${escapeHtml(user.email || '')}"></div>
+      <div class="field section-spacer"><label for="user-password">Password sementara${user.id ? ' baru (opsional)' : ''}</label><input class="input" id="user-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" ${user.id ? '' : 'required'}><span class="caption">${user.id ? 'Isi hanya jika ingin mereset password. Pengguna harus menggantinya saat masuk.' : 'Minimal 12 karakter. Pengguna harus menggantinya saat masuk.'}</span></div>
       <div class="field section-spacer"><label for="user-role">Peran</label><select class="select" id="user-role" name="role"><option>Pemesan</option><option>Pedagang</option><option>Admin</option></select></div>
       <div class="field section-spacer"><label for="user-canteen">Kantin (untuk pedagang)</label><select class="select" id="user-canteen" name="canteen"><option value="">Pilih kantin</option><option>Kantin Utama UIM — Gedung A</option><option>Kantin Ekonomi — Warung Bu Sari</option><option>Kantin Pusat — Koperasi</option></select></div>
       <label class="toggle-row section-spacer"><span>Akun aktif</span><input class="toggle" type="checkbox" name="active" ${user.status === 'Nonaktif' ? '' : 'checked'}></label>
@@ -941,11 +964,13 @@
       id: values.get('id') || undefined,
       name: values.get('name').trim(),
       email: values.get('email').trim().toLowerCase(),
+      password: values.get('password'),
       role: values.get('role'),
       canteen: values.get('canteen').trim(),
       active: values.get('active') === 'on'
     };
     if (!user.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)) throw new Error('Nama dan email valid wajib diisi.');
+    if (user.password && user.password.length < 12) throw new Error('Password sementara minimal 12 karakter.');
     await api('admin.users.save', user);
     readCache.clear();
     $('#modal-root').innerHTML = '';
@@ -972,40 +997,36 @@
     await renderView();
   }
 
-  async function login() {
-    if (DEMO_MODE) {
-      toast('Mode demo aktif. Pilih peran dari menu peran di header.', 'info');
-      return;
-    }
-    if (!state.authConfig || !state.authConfig.clientId) throw new Error('Google OAuth Client ID belum diatur pada Script Properties.');
-    if (!window.google || !window.google.accounts || !window.google.accounts.id) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://accounts.google.com/gsi/client';
-        script.async = true;
-        script.defer = true;
-        script.onload = resolve;
-        script.onerror = () => reject(new Error('Google Identity Services gagal dimuat.'));
-        document.head.append(script);
-      });
-    }
-    window.google.accounts.id.initialize({
-      client_id: state.authConfig.clientId,
-      callback: async response => {
-        try {
-          const result = await api('auth.login', { idToken: response.credential });
-          sessionStorage.setItem(SESSION_KEY, result.token);
-          state.user = result.user;
-          state.role = result.user.role;
-          state.route = state.role === ROLE_ADMIN ? 'admin' : state.role === ROLE_VENDOR ? 'vendor' : 'menu';
-          window.history.replaceState(null, '', `#${state.route}`);
-          toast('Berhasil masuk.', 'success');
-          await renderView();
-        } catch (error) { toast(error.message, 'error'); }
-      }
+  async function login(form) {
+    const values = new FormData(form);
+    const result = await api('auth.login', {
+      email: String(values.get('email') || '').trim().toLowerCase(),
+      password: String(values.get('password') || '')
     });
-    window.google.accounts.id.prompt();
-    toast('Pilih akun Google kampus pada dialog masuk.', 'info');
+    sessionStorage.setItem(SESSION_KEY, result.token);
+    state.user = result.user;
+    state.role = result.user.role;
+    state.route = result.user.mustChangePassword
+      ? 'password-change'
+      : state.role === ROLE_ADMIN ? 'admin' : state.role === ROLE_VENDOR ? 'vendor' : 'menu';
+    window.history.replaceState(null, '', `#${state.route}`);
+    toast(result.user.mustChangePassword ? 'Silakan ganti password sementara.' : 'Berhasil masuk.', 'success');
+    await renderView();
+  }
+
+  async function changePassword(form) {
+    const values = new FormData(form);
+    const result = await api('auth.password.change', {
+      password: String(values.get('password') || ''),
+      confirmPassword: String(values.get('confirmPassword') || '')
+    });
+    sessionStorage.setItem(SESSION_KEY, result.token);
+    state.user = result.user;
+    state.role = result.user.role;
+    state.route = state.role === ROLE_ADMIN ? 'admin' : state.role === ROLE_VENDOR ? 'vendor' : 'menu';
+    window.history.replaceState(null, '', `#${state.route}`);
+    toast('Password berhasil diganti.', 'success');
+    await renderView();
   }
 
   async function bootstrap() {
@@ -1015,14 +1036,15 @@
       await renderView();
     } else {
       try {
-        state.authConfig = await getPublic('auth.config');
         const token = sessionStorage.getItem(SESSION_KEY);
         if (token) {
           try {
             const result = await api('auth.me', {});
             state.user = result.user;
             state.role = result.user.role;
-            state.route = state.role === ROLE_ADMIN ? 'admin' : state.role === ROLE_VENDOR ? 'vendor' : 'menu';
+            state.route = result.user.mustChangePassword
+              ? 'password-change'
+              : state.role === ROLE_ADMIN ? 'admin' : state.role === ROLE_VENDOR ? 'vendor' : 'menu';
             window.history.replaceState(null, '', `#${state.route}`);
           } catch (error) {
             sessionStorage.removeItem(SESSION_KEY);
@@ -1130,7 +1152,6 @@
       else if (action === 'cart-minus') updateCart(id, -1);
       else if (action === 'remove-cart') { state.cart = state.cart.filter(item => item.id !== id); await renderView(); }
       else if (action === 'refresh') { readCache.clear(); await renderView(); }
-      else if (action === 'login') await login();
       else if (action === 'demo-login') {
         const role = actionTarget.dataset.demoRole;
         if (![ROLE_CUSTOMER, ROLE_VENDOR, ROLE_ADMIN].includes(role)) throw new Error('Peran demo tidak valid.');
@@ -1222,7 +1243,15 @@
   document.addEventListener('submit', async event => {
     event.preventDefault();
     try {
-      if (event.target.id === 'checkout-form') {
+      if (event.target.id === 'login-form') {
+        const submit = $('button[type="submit"]', event.target);
+        submit.disabled = true;
+        try { await login(event.target); } finally { submit.disabled = false; }
+      } else if (event.target.id === 'password-change-form') {
+        const submit = $('button[type="submit"]', event.target);
+        submit.disabled = true;
+        try { await changePassword(event.target); } finally { submit.disabled = false; }
+      } else if (event.target.id === 'checkout-form') {
         const submit = $('button[type="submit"]', event.target);
         submit.disabled = true;
         await createOrder(event.target);

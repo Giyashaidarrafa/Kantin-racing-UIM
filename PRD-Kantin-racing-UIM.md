@@ -48,8 +48,8 @@ Versi awal menggunakan Google Sheets sebagai penyimpanan data, Google Drive untu
 
 ### Aturan akses
 
-- Pengguna masuk menggunakan akun Google yang diizinkan untuk lingkungan kampus.
-- Admin menetapkan peran dan hubungan pedagang dengan kantin.
+- Pengguna masuk menggunakan email dan password yang dibuat oleh admin; password sementara wajib diganti saat login pertama.
+- Admin menetapkan peran, password sementara, dan hubungan pedagang dengan kantin.
 - Pedagang hanya dapat mengelola menu dan pesanan milik kantinnya.
 - Pemesan hanya dapat melihat rincian pesanan miliknya.
 - Aksi penting seperti perubahan status pesanan dan pembayaran mencatat waktu serta pengguna yang melakukan perubahan.
